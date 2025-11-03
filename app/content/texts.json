@@ -59,22 +59,22 @@
       "title": "Educación y Formación",
       "items": [
         {
-          "title": "FP Medio en Mecanizado",
-          "organization": "IES Politècnic", 
+          "title": "Mecanizado",
+          "organization": "FP Medio", 
           "period": "2015 - 2017",
           "description": "",
           "type": "education"
         },
         {
-          "title": "FP Superior en Programación de la Producción en Fabricación Mecánica",
-          "organization": "IES Politècnic",
+          "title": "Programación de la Producción en Fabricación Mecánica",
+          "organization": "FP Superior",
           "period": "2017 - 2019", 
           "description": "",
           "type": "education"
         },
         {
-          "title": "FP Superior en Desarrollo de Aplicaciones Web",
-          "organization": "IES Lázaro Cárdenas",
+          "title": "Desarrollo de Aplicaciones Web",
+          "organization": "FP Superior",
           "period": "2023 - 2025", 
           "description": "",
           "type": "education"
