@@ -1,11 +1,11 @@
 {
   "hero": {
-    "name": "Nazariy Voronchiy",
-    "title": "Desarrollador Web Frontend",
-    "description": "Creando experiencias web futuristas con un toque neón. Mi objetivo es combinar diseño y funcionalidad para construir interfaces intuitivas y atractivas.",
-    "ctaPrimary": "Ver mis proyectos",
-    "ctaSecondary": "Contactarme",
-    "imageAlt": "Foto de perfil de Nazariy Voronchiy"
+    "name": "Nombre Apellido",
+    "title": "Desarrollador Web Full-Stack",
+    "description": "Técnico Superior con experiencia en desarrollo y mantenimiento web de aplicaciones modernas. Acostumbrado al trabajo en equipo, a la resolución de incidencias técnicas y la creación de interfaces responsive y accesibles. Con interés en seguir creciendo profesionalmente tanto en Front-End como en Back-End.",
+    "ctaPrimary": "LinkedIn",
+    "ctaSecondary": "GitHub",
+    "imageAlt": "Foto de perfil de Nombre Apellido"
   },
 
   "projects": {
@@ -35,23 +35,34 @@
     ]
   },
 
-  "technologies": {
-    "title": "Tecnologías",
-    "items": [
-      { "name": "HTML5", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", "alt": "Logo HTML5" },
-      { "name": "CSS3", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", "alt": "Logo CSS3" },
-      { "name": "JavaScript", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", "alt": "Logo JavaScript" },
-      { "name": "TypeScript", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", "alt": "Logo TypeScript" },
-      { "name": "Sass", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg", "alt": "Logo Sass" },
-      { "name": "Vue.js", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg", "alt": "Logo Vue.js" },
-      { "name": "VSCode", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", "alt": "Logo VSCode" },
-      { "name": "Nuxt", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nuxtjs/nuxtjs-original.svg", "alt": "Logo Nuxt" },
-      { "name": "Node.js", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", "alt": "Logo Node.js" },
-      { "name": "MySQL", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", "alt": "Logo MySQL" },
-      { "name": "MongoDB", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", "alt": "Logo MongoDB" },
-      { "name": "Git", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", "alt": "Logo Git" }
-    ]
-  },
+"technologies": {
+  "title": "Tecnologías",
+  "items": [
+    { "name": "HTML 5", "image": "/images/technologies/html-icon.svg", "alt": "Logo HTML 5" },
+    { "name": "CSS 3", "image": "/images/technologies/css-icon.svg", "alt": "Logo CSS 3" },
+    { "name": "Sass", "image": "/images/technologies/sass-icon.svg", "alt": "Logo Sass" },
+    { "name": "Tailwind CSS", "image": "/images/technologies/tailwind-icon.svg", "alt": "Logo Tailwind CSS" },
+
+    { "name": "JavaScript", "image": "/images/technologies/javascript-icon.svg", "alt": "Logo JavaScript" },
+    { "name": "TypeScript", "image": "/images/technologies/typescript-icon.svg", "alt": "Logo TypeScript" },
+    { "name": "PHP", "image": "/images/technologies/php-icon.svg", "alt": "Logo PHP" },
+    { "name": "Java", "image": "/images/technologies/java-icon.svg", "alt": "Logo Java" },
+    
+    { "name": "Vue.js 3", "image": "/images/technologies/vue-icon.svg", "alt": "Logo Vue.js 3" },
+    { "name": "Nuxt.js 4", "image": "/images/technologies/nuxt-icon.svg", "alt": "Logo Nuxt.js 4" },
+    { "name": "Visual Studio Code", "image": "/images/technologies/vscode-icon.svg", "alt": "Logo Visual Studio Code" },
+    { "name": "WordPress", "image": "/images/technologies/wordpress-icon.svg", "alt": "Logo WordPress" },
+
+    { "name": "Node.js", "image": "/images/technologies/node-icon.svg", "alt": "Logo Node.js" },
+    { "name": "PostgreSQL", "image": "/images/technologies/postgresql-icon.svg", "alt": "Logo PostgreSQL" },
+    { "name": "MongoDB", "image": "/images/technologies/mongodb-icon.svg", "alt": "Logo MongoDB" },
+    { "name": "MySQL", "image": "/images/technologies/mysql-icon.svg", "alt": "Logo MySQL" },
+
+    { "name": "Git", "image": "/images/technologies/git-icon.svg", "alt": "Logo Git" },
+    { "name": "GitHub", "image": "/images/technologies/github-icon.svg", "alt": "Logo GitHub" }
+  ]
+},
+
 
   "experience": {
     "title": "Experiencia",
@@ -59,16 +70,16 @@
       "title": "Educación y Formación",
       "items": [
         {
-          "title": "Mecanizado",
-          "organization": "FP Medio", 
-          "period": "2015 - 2017",
+          "title": "Desarrollo de Aplicaciones Web",
+          "organization": "FP Superior",
+          "period": "2023 - 2025", 
           "description": "",
           "type": "education"
         },
         {
-          "title": "Programación de la Producción en Fabricación Mecánica",
+          "title": "Desarrollo de Aplicaciones Web",
           "organization": "FP Superior",
-          "period": "2017 - 2019", 
+          "period": "2023 - 2025", 
           "description": "",
           "type": "education"
         },
@@ -79,6 +90,7 @@
           "description": "",
           "type": "education"
         }
+
       ]
     },
     "work": {

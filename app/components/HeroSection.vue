@@ -33,7 +33,7 @@
         <div class="hero__image">
           <div class="image__border">
             <img
-              src="/profile.webp"
+              src="/images/profile.webp"
               :alt="texts.hero.imageAlt"
               loading="eager"
               class="hero__portrait"
