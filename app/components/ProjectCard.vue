@@ -20,10 +20,9 @@
           <a 
             :href="liveUrl" 
             class="btn btn--primary"
-            target="_blank"
-            rel="noopener noreferrer"
+            :target="target"
+            :rel="target === '_blank' ? 'noopener noreferrer' : undefined"
             :aria-label="`Ver proyecto en vivo: ${title}`"
-            @keydown.space.prevent="openLink(liveUrl)"
           >
             {{ buttonText }}
           </a>
@@ -43,13 +42,12 @@ interface Props {
   liveUrl: string;
   buttonText: string;
   index: number;
+  target?: '_blank' | '_self';
 }
 
-defineProps<Props>()
-
-const openLink = (url: string) => {
-  window.open(url, '_blank', 'noopener,noreferrer')
-}
+withDefaults(defineProps<Props>(), {
+  target: '_blank',
+})
 </script>
 
 <style scoped lang="scss">

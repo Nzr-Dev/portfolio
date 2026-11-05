@@ -12,25 +12,12 @@
     "title": "Proyectos",
     "items": [
       {
-        "title": "Plataforma E-commerce",
-        "description": "Una tienda online completa desarrollada con Vue 3 y TypeScript. Incluye autenticación de usuarios, catálogo de productos, carrito de compras e integración de pagos.",
-        "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-        "liveUrl": "#",
-        "buttonText": "Ver Proyecto"
-      },
-      {
-        "title": "App de Gestión de Tareas",
-        "description": "Una aplicación de productividad para colaboración en equipo con actualizaciones en tiempo real, funcionalidad de arrastrar y soltar, y seguimiento de progreso.",
-        "image": "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80",
-        "liveUrl": "#",
-        "buttonText": "Ver Proyecto"
-      },
-      {
-        "title": "Dashboard Meteorológico",
-        "description": "Una aplicación meteorológica responsive con pronósticos basados en ubicación, mapas interactivos y visualización detallada de datos meteorológicos.",
-        "image": "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80",
-        "liveUrl": "#",
-        "buttonText": "Ver Proyecto"
+        "title": "Componentes para Inspiria Dental",
+        "description": "Selección de componentes que desarrollé durante mi etapa en Alebat Education para la web de Inspiria Dental.",
+        "image": "/images/projects/alebat-education/main-card.png",
+        "liveUrl": "/projects/alebat-education",
+        "buttonText": "Ver caso",
+        "target": "_self"
       }
     ]
   },

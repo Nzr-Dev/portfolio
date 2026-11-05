@@ -4,11 +4,11 @@
       <a
         v-for="link in navigationLinks"
         :key="link.id"
-        :href="link.href"
+        :href="getLinkHref(link.href)"
         class="nav-link"
-        :class="{ 'nav-link--active': activeSection === link.id }"
-        :aria-current="activeSection === link.id ? 'location' : undefined"
-        @click="setActiveSection(link.id)"
+        :class="{ 'nav-link--active': route.path === '/' && activeSection === link.id }"
+        :aria-current="route.path === '/' && activeSection === link.id ? 'location' : undefined"
+        @click="route.path === '/' && setActiveSection(link.id)"
       >
         {{ link.text }}
       </a>
@@ -18,6 +18,9 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
+import { useRoute } from "vue-router";
+
+const route = useRoute();
 
 const navigationLinks = [
   { id: "home", href: "#home", text: "Inicio" },
@@ -30,6 +33,8 @@ const navigationLinks = [
 const activeSection = ref("home");
 let sections: HTMLElement[] = [];
 let pendingSectionId: string | null = null;
+
+const getLinkHref = (href: string) => route.path === "/" ? href : `/${href}`;
 
 const setActiveSection = (sectionId: string) => {
   activeSection.value = sectionId;

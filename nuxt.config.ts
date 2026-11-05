@@ -8,6 +8,9 @@ export default defineNuxtConfig({
     strict: true,
   },
   app: {
+    head: {
+      title: "Portfolio",
+    },
     pageTransition: { name: "page", mode: "out-in" },
     rootId: "app",
   },

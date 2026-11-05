@@ -10,7 +10,7 @@
         {{ texts.footer.copyright }}
       </p>
       <a 
-        href="#home" 
+        href="/#home" 
         class="btn btn--primary footer__button"
         :aria-label="texts.footer.backToTop"
       >
