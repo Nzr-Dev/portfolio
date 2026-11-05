@@ -138,9 +138,11 @@ const texts = useTexts();
     width: 100%;
 
     .btn {
+      width: 15rem;
       height: 3.5rem;
-      padding: 0 2rem;
-      font-size: clamp(1rem, 2.5vw, 1.1rem);
+      padding: 0 2.5rem;
+      font-size: 1rem;
+      font-weight: 700;
       gap: 0.5rem;
     }
 
@@ -195,7 +197,7 @@ const texts = useTexts();
       gap: 1.25rem;
 
       .btn {
-        padding: 0 2rem;
+        padding: 0 2.5rem;
       }
     }
 
@@ -285,7 +287,7 @@ const texts = useTexts();
 
     .btn {
       width: 100%;
-      max-width: 280px;
+      max-width: 300px;
       height: 3.25rem;
     }
 

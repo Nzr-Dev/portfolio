@@ -102,6 +102,10 @@ const openLink = (url: string) => {
 
   &__actions {
     flex-shrink: 0;
+
+    .btn {
+      width: 10rem;
+    }
   }
 }
 
@@ -134,7 +138,7 @@ const openLink = (url: string) => {
       width: 100%;
       
       .btn {
-        width: 100%;
+        width: 10rem;
       }
     }
   }

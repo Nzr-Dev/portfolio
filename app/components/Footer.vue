@@ -11,7 +11,7 @@
       </p>
       <a 
         href="#home" 
-        class="footer__button"
+        class="btn btn--primary footer__button"
         :aria-label="texts.footer.backToTop"
       >
         <span class="footer__button-text">Volver arriba</span>
@@ -85,26 +85,8 @@ onUnmounted(() => footerObserver?.disconnect())
   }
 
   &__button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1.5rem;
-    border-radius: var(--border-radius);
-    background: var(--accent-color);
-    color: var(--bg-color);
-    transition: var(--transition);
-    text-decoration: none;
-    border: 2px solid transparent;
-    font-weight: 600;
-    font-size: 0.85rem;
+    width: 10rem;
     order: 1;
-
-    &:hover {
-      @include neon-shadow;
-      transform: translateY(-2px);
-      border-color: var(--accent-color);
-    }
 
     &:focus {
       outline: none;
