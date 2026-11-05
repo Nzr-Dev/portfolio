@@ -6,7 +6,9 @@
         :key="link.id"
         :href="link.href"
         class="nav-link"
-        @keydown.enter="handleNavKeydown(link.href)"
+        :class="{ 'nav-link--active': activeSection === link.id }"
+        :aria-current="activeSection === link.id ? 'location' : undefined"
+        @click="setActiveSection(link.id)"
       >
         {{ link.text }}
       </a>
@@ -15,21 +17,70 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from "vue";
+
 const navigationLinks = [
-  { id: 1, href: "#home", text: "Inicio" },
-  { id: 2, href: "#projects", text: "Proyectos" },
-  { id: 3, href: "#technologies", text: "Tecnologías" },
-  { id: 4, href: "#experience", text: "Experiencia" },
-  { id: 5, href: "#contact", text: "Contacto" },
+  { id: "home", href: "#home", text: "Inicio" },
+  { id: "projects", href: "#projects", text: "Proyectos" },
+  { id: "technologies", href: "#technologies", text: "Tecnologías" },
+  { id: "experience", href: "#experience", text: "Experiencia" },
+  { id: "contact", href: "#contact", text: "Contacto" },
 ];
 
-const handleNavKeydown = (href: string) => {
-  const target = document.querySelector(href);
-  if (target) {
-    (target as HTMLElement).focus();
-    target.scrollIntoView({ behavior: "smooth" });
-  }
+const activeSection = ref("home");
+let sections: HTMLElement[] = [];
+let pendingSectionId: string | null = null;
+
+const setActiveSection = (sectionId: string) => {
+  activeSection.value = sectionId;
+  pendingSectionId = sectionId;
 };
+
+const updateActiveSection = () => {
+  const activationPoint = window.innerHeight * 0.35;
+  const reachedPageEnd =
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+
+  if (pendingSectionId) {
+    const pendingSection = sections.find((section) => section.id === pendingSectionId);
+    const pendingBounds = pendingSection?.getBoundingClientRect();
+    const targetReached =
+      pendingBounds && pendingBounds.top <= activationPoint && pendingBounds.bottom > activationPoint;
+
+    if (!targetReached && !reachedPageEnd) return;
+    pendingSectionId = null;
+  }
+
+  let currentSection = sections[0];
+
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= activationPoint) {
+      currentSection = section;
+    } else {
+      break;
+    }
+  }
+
+  if (reachedPageEnd) {
+    currentSection = sections[sections.length - 1];
+  }
+
+  if (currentSection) activeSection.value = currentSection.id;
+};
+
+onMounted(() => {
+  sections = navigationLinks
+    .map((link) => document.getElementById(link.id))
+    .filter((section): section is HTMLElement => section !== null);
+  updateActiveSection();
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("resize", updateActiveSection);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", updateActiveSection);
+  window.removeEventListener("resize", updateActiveSection);
+});
 </script>
 
 <style scoped lang="scss">
@@ -40,12 +91,58 @@ const handleNavKeydown = (href: string) => {
   right: 0;
   background: rgba(10, 25, 47, 0.8);
   backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-navbar);
+  animation: navbar-shadow-breathe 3s ease-in-out infinite;
   z-index: 1000;
   padding: 0.75rem 0;
 }
 
+@keyframes navbar-shadow-breathe {
+  0%,
+  100% {
+    box-shadow: var(--shadow-navbar);
+  }
+
+  50% {
+    box-shadow: 0 7px 14px -4px var(--accent-color),
+      0 12px 26px -8px var(--accent-color);
+  }
+}
+
+@keyframes navbar-underline-flicker {
+  0%, 2.2%, 13.2%, 46%, 77.3%, 100% {
+    box-shadow: var(--glow-navbar-active);
+  }
+
+  0.3%, 11.4%, 44.5%, 76.1% {
+    box-shadow: 0 -1px 5px var(--accent-color),
+      0 -4px 11px var(--accent-color), 0 -9px 20px var(--accent-color);
+  }
+
+  0.7%, 12%, 74.5% {
+    box-shadow: 0 -1px 3px var(--accent-color);
+  }
+
+  1.1%, 12.7%, 45.2%, 75%, 76.6% {
+    box-shadow: 0 -4px 16px var(--accent-color),
+      0 -12px 32px var(--accent-color), 0 -24px 52px var(--accent-color);
+  }
+
+  76% {
+    box-shadow: 0 -2px 6px var(--accent-color),
+      0 -7px 17px var(--accent-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .nav-link::after {
+    animation: none;
+  }
+}
+
 .nav-links {
-  max-width: var(--max-width);
+  max-width: var(--navbar-content-max);
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -83,13 +180,15 @@ const handleNavKeydown = (href: string) => {
   }
 
   &:hover,
-  &:focus {
+  &:focus,
+  &--active {
     color: var(--accent-color);
     outline: none;
 
     &::after {
       width: 100%;
-      box-shadow: 0 0 5px var(--accent-color), 0 0 10px var(--accent-color);
+      box-shadow: var(--glow-navbar-active);
+      animation: navbar-underline-flicker 6.4s steps(1, end) infinite;
     }
   }
 }

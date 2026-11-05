@@ -38,28 +38,28 @@
 "technologies": {
   "title": "Tecnologías",
   "items": [
-    { "name": "HTML 5", "image": "/images/technologies/html-icon.svg", "alt": "Logo HTML 5" },
-    { "name": "CSS 3", "image": "/images/technologies/css-icon.svg", "alt": "Logo CSS 3" },
-    { "name": "Sass", "image": "/images/technologies/sass-icon.svg", "alt": "Logo Sass" },
-    { "name": "Tailwind CSS", "image": "/images/technologies/tailwind-icon.svg", "alt": "Logo Tailwind CSS" },
+    { "name": "HTML 5", "image": "/images/technologies/html-logo.svg", "alt": "Logo HTML 5" },
+    { "name": "CSS 3", "image": "/images/technologies/css-logo.svg", "alt": "Logo CSS 3" },
+    { "name": "Sass", "image": "/images/technologies/sass-logo.svg", "alt": "Logo Sass" },
+    { "name": "Tailwind CSS", "image": "/images/technologies/tailwind-logo.svg", "alt": "Logo Tailwind CSS" },
 
-    { "name": "JavaScript", "image": "/images/technologies/javascript-icon.svg", "alt": "Logo JavaScript" },
-    { "name": "TypeScript", "image": "/images/technologies/typescript-icon.svg", "alt": "Logo TypeScript" },
-    { "name": "PHP", "image": "/images/technologies/php-icon.svg", "alt": "Logo PHP" },
-    { "name": "Java", "image": "/images/technologies/java-icon.svg", "alt": "Logo Java" },
+    { "name": "JavaScript", "image": "/images/technologies/javascript-logo.svg", "alt": "Logo JavaScript" },
+    { "name": "TypeScript", "image": "/images/technologies/typescript-logo.svg", "alt": "Logo TypeScript" },
+    { "name": "PHP", "image": "/images/technologies/php-logo.svg", "alt": "Logo PHP" },
+    { "name": "Java", "image": "/images/technologies/java-logo.svg", "alt": "Logo Java" },
     
-    { "name": "Vue.js 3", "image": "/images/technologies/vue-icon.svg", "alt": "Logo Vue.js 3" },
-    { "name": "Nuxt.js 4", "image": "/images/technologies/nuxt-icon.svg", "alt": "Logo Nuxt.js 4" },
-    { "name": "Visual Studio Code", "image": "/images/technologies/vscode-icon.svg", "alt": "Logo Visual Studio Code" },
-    { "name": "WordPress", "image": "/images/technologies/wordpress-icon.svg", "alt": "Logo WordPress" },
+    { "name": "Vue.js 3", "image": "/images/technologies/vue-logo.svg", "alt": "Logo Vue.js 3" },
+    { "name": "Nuxt.js 4", "image": "/images/technologies/nuxt-logo.svg", "alt": "Logo Nuxt.js 4" },
+    { "name": "Visual Studio Code", "image": "/images/technologies/vscode-logo.svg", "alt": "Logo Visual Studio Code" },
+    { "name": "WordPress", "image": "/images/technologies/wordpress-logo.svg", "alt": "Logo WordPress" },
 
-    { "name": "Node.js", "image": "/images/technologies/node-icon.svg", "alt": "Logo Node.js" },
-    { "name": "PostgreSQL", "image": "/images/technologies/postgresql-icon.svg", "alt": "Logo PostgreSQL" },
-    { "name": "MongoDB", "image": "/images/technologies/mongodb-icon.svg", "alt": "Logo MongoDB" },
-    { "name": "MySQL", "image": "/images/technologies/mysql-icon.svg", "alt": "Logo MySQL" },
+    { "name": "Node.js", "image": "/images/technologies/node-logo.svg", "alt": "Logo Node.js" },
+    { "name": "PostgreSQL", "image": "/images/technologies/postgresql-logo.svg", "alt": "Logo PostgreSQL" },
+    { "name": "MongoDB", "image": "/images/technologies/mongodb-logo.svg", "alt": "Logo MongoDB" },
+    { "name": "MySQL", "image": "/images/technologies/mysql-logo.svg", "alt": "Logo MySQL" },
 
-    { "name": "Git", "image": "/images/technologies/git-icon.svg", "alt": "Logo Git" },
-    { "name": "GitHub", "image": "/images/technologies/github-icon.svg", "alt": "Logo GitHub" }
+    { "name": "Git", "image": "/images/technologies/git-logo.svg", "alt": "Logo Git" },
+    { "name": "GitHub", "image": "/images/technologies/github-logo.svg", "alt": "Logo GitHub" }
   ]
 },
 
@@ -69,20 +69,6 @@
     "education": {
       "title": "Educación y Formación",
       "items": [
-        {
-          "title": "Desarrollo de Aplicaciones Web",
-          "organization": "FP Superior",
-          "period": "2023 - 2025", 
-          "description": "",
-          "type": "education"
-        },
-        {
-          "title": "Desarrollo de Aplicaciones Web",
-          "organization": "FP Superior",
-          "period": "2023 - 2025", 
-          "description": "",
-          "type": "education"
-        },
         {
           "title": "Desarrollo de Aplicaciones Web",
           "organization": "FP Superior",
@@ -121,17 +107,11 @@
       "email": "Correo Electrónico", 
       "message": "Mensaje",
       "button": "Enviar Mensaje"
-    },
-    "social": {
-      "title": "También puedes encontrarme en:",
-      "github": "GitHub",
-      "linkedin": "LinkedIn",
-      "twitter": "Twitter"
     }
   },
 
   "footer": {
-    "copyright": "© 2026 Nazariy Voronchiy. Todos los derechos reservados.",
+    "copyright": "© 2026 Nombre Apellido. Todos los derechos reservados.",
     "backToTop": "Volver arriba"
   }
 }

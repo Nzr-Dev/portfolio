@@ -41,7 +41,6 @@ interface TimelineItem {
   organization: string;
   period: string;
   description?: string;
-  type: 'education' | 'work'; 
 }
 
 interface Props {
@@ -61,16 +60,10 @@ defineProps<Props>();
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  transition: var(--transition);
-  border: 2px solid transparent;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-color);
   height: 100%;
   min-height: 420px; 
-
-  &:hover {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 10px var(--accent-color);
-    transform: translateY(-5px);
-  }
 
   .experience-card__title {
     font-size: 1.75rem;
@@ -123,7 +116,7 @@ defineProps<Props>();
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   &__title {

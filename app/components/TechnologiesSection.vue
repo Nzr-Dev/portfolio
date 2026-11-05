@@ -32,7 +32,7 @@ const texts = useTexts();
 
 <style scoped lang="scss">
 .section {
-  padding: 5rem 0;
+  padding: var(--section-space) 0;
 
   &__container {
     max-width: var(--max-width);
@@ -49,7 +49,7 @@ const texts = useTexts();
 
 .technologies-grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   /* Grid adaptable para móviles y tablets */
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   justify-items: center;
@@ -60,7 +60,7 @@ const texts = useTexts();
 @media (min-width: 768px) {
   .technologies-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 }
 
@@ -94,7 +94,7 @@ const texts = useTexts();
   }
 
   .technologies-grid {
-    gap: 0.75rem;
+    gap: 1rem;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   }
 }

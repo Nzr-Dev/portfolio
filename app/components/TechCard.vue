@@ -39,7 +39,6 @@ const handleImageLoad = (event: Event) => {
   background: var(--card-color);
   border-radius: var(--border-radius);
   padding: 1rem 0.5rem;
-  transition: var(--transition);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -47,15 +46,10 @@ const handleImageLoad = (event: Event) => {
   justify-content: space-between;
   min-height: 120px;
   aspect-ratio: 4/3;
-  border: 2px solid transparent;
+  border: 2px solid var(--accent-color);
   width: 100%;
   margin: 0 auto;
-
-  &:hover {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 10px var(--accent-color);
-    transform: translateY(-2px);
-  }
+  box-shadow: 0 0 10px var(--accent-color);
 }
 
 .tech-card__image-container {
@@ -74,11 +68,6 @@ const handleImageLoad = (event: Event) => {
   max-width: 80%;
   max-height: 100%;
   object-fit: contain;
-  transition: transform 0.3s ease;
-
-  .tech-card:hover & {
-    transform: scale(1.1);
-  }
 }
 
 .tech-card__name {

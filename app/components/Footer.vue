@@ -30,6 +30,9 @@ const texts = useTexts()
 
 .footer {
   @include card-style;
+  border-radius: 0;
+  box-shadow: var(--shadow-footer);
+  animation: footer-shadow-breathe 3s ease-in-out infinite;
   text-align: center;
   margin-top: 2rem;
   padding: 1.5rem;
@@ -54,7 +57,7 @@ const texts = useTexts()
     justify-content: center;
     gap: 0.5rem;
     padding: 0.5rem 1.5rem;
-    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
     background: var(--accent-color);
     color: var(--bg-color);
     transition: var(--transition);
@@ -84,6 +87,24 @@ const texts = useTexts()
     width: 1rem;
     height: 1rem;
     stroke: currentColor;
+  }
+}
+
+@keyframes footer-shadow-breathe {
+  0%,
+  100% {
+    box-shadow: var(--shadow-footer);
+  }
+
+  50% {
+    box-shadow: 0 -7px 14px -4px var(--accent-color),
+      0 -12px 26px -8px var(--accent-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer {
+    animation: none;
   }
 }
 

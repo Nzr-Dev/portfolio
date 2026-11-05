@@ -3,7 +3,7 @@
     id="home"
     class="hero"
     role="banner"
-    aria-labelledby="encabezado-inicio"
+    aria-labelledby="hero-heading"
   >
     <div class="hero__container">
       <div class="hero__content">
@@ -14,18 +14,34 @@
 
           <div class="hero__buttons">
             <a
-              href="#projects"
+              href="https://linkedin.com"
               class="btn btn--primary"
-              aria-label="Ver mis proyectos y trabajos"
+              aria-label="Visitar mi perfil de LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {{ texts.hero.ctaPrimary }}
+              <img
+                src="/images/technologies/linkedin-icon.svg"
+                class="hero__button-icon"
+                alt=""
+                aria-hidden="true"
+              />
+              <span>{{ texts.hero.ctaPrimary }}</span>
             </a>
             <a
-              href="#contact"
-              class="btn btn--secondary"
-              aria-label="Ponte en contacto conmigo"
+              href="https://github.com"
+              class="btn btn--primary"
+              aria-label="Visitar mi perfil de GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {{ texts.hero.ctaSecondary }}
+              <img
+                src="/images/technologies/github-icon.svg"
+                class="hero__button-icon"
+                alt=""
+                aria-hidden="true"
+              />
+              <span>{{ texts.hero.ctaSecondary }}</span>
             </a>
           </div>
         </div>
@@ -56,7 +72,7 @@ const texts = useTexts();
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 6rem 1rem 2rem; /* Reducimos padding lateral en móvil */
+  padding: 6rem 1rem 2rem;
 
   &__container {
     max-width: var(--max-width);
@@ -66,98 +82,98 @@ const texts = useTexts();
   }
 
   &__content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3rem; /* Reducimos gap en móvil */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "image"
+      "name"
+      "title"
+      "description"
+      "buttons";
+    align-items: stretch;
+    row-gap: 0.75rem;
     text-align: center;
   }
 
   &__text {
-    max-width: 100%; /* Permitimos que ocupe todo el ancho disponible */
-    width: 100%;
+    display: contents;
 
     .hero__name {
-      /* Tamaño de fuente responsivo */
+      grid-area: name;
       font-size: clamp(2.5rem, 8vw, 5rem);
       font-weight: 800;
       color: #fff;
-      margin-bottom: 0.5rem;
+      margin: 0 0 0.25rem;
       text-align: center;
       line-height: 1.1;
     }
 
     .hero__title {
-      /* Tamaño de fuente responsivo */
+      grid-area: title;
       font-size: clamp(1.5rem, 5vw, 2.25rem);
       color: var(--accent-color);
-      margin-bottom: 1rem;
+      margin: 0 0 0.5rem;
       text-align: center;
       font-weight: 600;
       line-height: 1.2;
     }
 
     .hero__description {
+      grid-area: description;
       color: var(--muted-color);
-      margin-bottom: 2rem;
+      margin: 0 auto 1rem;
       line-height: 1.7;
       text-align: center;
-      /* Tamaño de fuente responsivo */
       font-size: clamp(1rem, 3vw, 1.15rem);
       max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
     }
   }
 
   &__buttons {
+    grid-area: buttons;
     display: flex;
-    gap: 1rem; /* Reducimos gap en móvil */
+    gap: 1rem;
     justify-content: center;
     flex-wrap: wrap;
     width: 100%;
 
     .btn {
       height: 3.5rem;
-      padding: 0 1.5rem; /* Reducimos padding en móvil */
-      font-size: 1rem; /* Tamaño base */
-      /* Tamaño de fuente responsivo para botones */
+      padding: 0 2rem;
       font-size: clamp(1rem, 2.5vw, 1.1rem);
+      gap: 0.5rem;
     }
+
+    .hero__button-icon {
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: none;
+      object-fit: contain;
+    }
+
   }
 
   &__image {
+    grid-area: image;
     display: flex;
     justify-content: center;
+    margin: 0.5rem 0;
 
     .image__border {
-      /* Tamaño responsivo para la imagen */
       width: clamp(12rem, 40vw, 24rem);
       height: clamp(12rem, 40vw, 24rem);
       border-radius: 50%;
       overflow: hidden;
       background: var(--card-color);
-      border: 4px solid var(--accent-color);
-      box-shadow: var(--shadow-neon);
-      transition: all 0.3s ease;
+      border: 2px solid var(--accent-color);
+      box-shadow: var(--shadow-portrait);
       position: relative;
-
-      &:hover {
-        box-shadow: 0 0 20px var(--accent-color), 0 0 30px var(--accent-color),
-          0 0 40px var(--accent-color);
-        transform: scale(1.02);
-      }
     }
 
     .hero__portrait {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
-
-      .image__border:hover & {
-        transform: scale(1.05);
-      }
     }
   }
 }
@@ -172,7 +188,7 @@ const texts = useTexts();
     }
 
     &__content {
-      gap: 3.5rem;
+      row-gap: 1rem;
     }
 
     &__buttons {
@@ -196,16 +212,18 @@ const texts = useTexts();
 @media (min-width: 768px) {
   .hero {
     &__content {
-      flex-direction: row;
-      justify-content: space-between;
+      grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+      grid-template-areas:
+        "name image"
+        "title image"
+        "description image"
+        "buttons image";
+      column-gap: 4rem;
+      row-gap: 0.5rem;
       text-align: left;
-      gap: 4rem; /* Ajustamos gap para desktop */
-      align-items: center;
     }
 
     &__text {
-      max-width: 55%; /* Limitamos el ancho del texto en desktop */
-
       .hero__name {
         text-align: left;
         font-size: clamp(3rem, 5vw, 5rem);
@@ -229,8 +247,6 @@ const texts = useTexts();
     }
 
     &__image {
-      max-width: 45%; /* Limitamos el ancho de la imagen en desktop */
-
       .image__border {
         width: clamp(16rem, 25vw, 24rem);
         height: clamp(16rem, 25vw, 24rem);
@@ -243,7 +259,7 @@ const texts = useTexts();
 @media (min-width: 1024px) {
   .hero {
     &__content {
-      gap: 5rem;
+      column-gap: 5rem;
     }
   }
 }
@@ -258,7 +274,7 @@ const texts = useTexts();
     }
 
     &__content {
-      gap: 2.5rem;
+      row-gap: 0.75rem;
     }
 
     &__buttons {
@@ -298,7 +314,7 @@ const texts = useTexts();
     padding: 4rem 0.5rem 2rem;
 
     &__content {
-      gap: 2rem;
+      row-gap: 0.5rem;
     }
 
     &__text {

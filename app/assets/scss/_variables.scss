@@ -9,6 +9,17 @@
 
   --border-radius: 0.75rem;
   --max-width: 1200px;
+  --navbar-content-max: 1280px;
+  --section-space: 6.5rem;
+
+  --shadow-navbar: 0 5px 10px -4px var(--accent-color),
+    0 9px 20px -8px var(--accent-color);
+  --glow-navbar-active: 0 -3px 12px var(--accent-color),
+    0 -8px 24px var(--accent-color), 0 -18px 40px var(--accent-color);
+  --shadow-portrait: 0 0 10px var(--accent-color),
+    0 0 16px var(--accent-color), 0 0 24px var(--accent-color);
+  --shadow-footer: 0 -5px 10px -4px var(--accent-color),
+    0 -9px 20px -8px var(--accent-color);
 
   --shadow-neon: 0 0 5px var(--accent-color),
     0 0 10px var(--accent-color),

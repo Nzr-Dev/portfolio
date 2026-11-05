@@ -60,17 +60,11 @@ const openLink = (url: string) => {
   background: var(--card-color);
   border-radius: var(--border-radius);
   padding: 2.5rem; 
-  transition: var(--transition);
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  border: 2px solid transparent;
-
-  &:hover {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 10px var(--accent-color); 
-    transform: translateY(-5px);
-  }
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-color);
 
   &__image {
     width: 100%;

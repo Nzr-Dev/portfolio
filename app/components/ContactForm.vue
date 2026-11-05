@@ -3,7 +3,7 @@
     id="contact" 
     class="section" 
     role="region"
-    aria-labelledby="encabezado-contacto"
+    aria-labelledby="contact-heading"
   >
     <div class="section__container">
       <h2 id="contact-heading" class="section__title contact-title">
@@ -14,7 +14,6 @@
         <form 
           class="contact-form" 
           @submit.prevent="handleSubmit"
-          aria-describedby="instrucciones-formulario"
           novalidate
         >
 
@@ -29,7 +28,6 @@
               class="form-input"
               :class="{ 'error': errors.name }"
               required
-              :aria-required="true"
               :aria-invalid="errors.name ? 'true' : 'false'"
               :aria-describedby="errors.name ? 'name-error' : undefined"
               @blur="validateField('name')"
@@ -44,7 +42,6 @@
             </span>
           </div>
           
-          <!-- Campo Email -->
           <div class="form-group">
             <label for="email" class="form-label">
               {{ texts.contact.form.email }}
@@ -56,7 +53,6 @@
               class="form-input"
               :class="{ 'error': errors.email }"
               required
-              :aria-required="true"
               :aria-invalid="errors.email ? 'true' : 'false'"
               :aria-describedby="errors.email ? 'email-error' : undefined"
               @blur="validateField('email')"
@@ -71,7 +67,6 @@
             </span>
           </div>
           
-          <!-- Campo Mensaje -->
           <div class="form-group">
             <label for="message" class="form-label">
               {{ texts.contact.form.message }}
@@ -83,7 +78,6 @@
               class="form-textarea"
               :class="{ 'error': errors.message }"
               required
-              :aria-required="true"
               :aria-invalid="errors.message ? 'true' : 'false'"
               :aria-describedby="errors.message ? 'message-error' : undefined"
               @blur="validateField('message')"
@@ -102,7 +96,6 @@
             type="submit" 
             class="btn btn--primary btn--full"
             :disabled="isSubmitting"
-            :aria-disabled="isSubmitting"
           >
             <span v-if="isSubmitting">Enviando...</span>
             <span v-else>{{ texts.contact.form.button }}</span>
@@ -118,48 +111,6 @@
           </div>
         </form>
         
-        <div class="social-links">
-          <p class="social-links__title">{{ texts.contact.social.title }}</p>
-          <div class="social-icons">
-            <a 
-              href="https://github.com" 
-              class="social-icon" 
-              :aria-label="texts.contact.social.github"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-              </svg>
-            </a>
-            
-            <a 
-              href="https://linkedin.com" 
-              class="social-icon" 
-              :aria-label="texts.contact.social.linkedin"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                <rect x="2" y="9" width="4" height="12"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </a>
-            
-            <a 
-              href="https://twitter.com" 
-              class="social-icon" 
-              :aria-label="texts.contact.social.twitter"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -192,14 +143,14 @@ const validateField = (field: keyof typeof errors) => {
   
   switch (field) {
     case 'name':
-      errors.name = value.length < 2 ? 'El nombre debe de tener al manos 2 carácteres.' : ''
+      errors.name = value.length < 2 ? 'El nombre debe tener al menos 2 caracteres.' : ''
       break
     case 'email':
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
       errors.email = !emailRegex.test(value) ? 'Introduce un email válido.' : ''
       break
     case 'message':
-      errors.message = value.length < 10 ? 'El mensaje debe de tener al menos 10 carácteres.' : ''
+      errors.message = value.length < 10 ? 'El mensaje debe tener al menos 10 caracteres.' : ''
       break
   }
 }
@@ -214,29 +165,46 @@ const validateForm = (): boolean => {
 
 const handleSubmit = async () => {
   if (!validateForm()) {
-    submitMessage.value = 'Por favor corrija los errores anteriores.'
+    submitMessage.value = 'Por favor, corrige los errores anteriores.'
     submitError.value = true
     return
   }
 
   isSubmitting.value = true
   submitMessage.value = ''
+  submitError.value = false
 
   try {
-    // Simular envío
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    submitMessage.value = '¡Mensaje enviado exitosamente!'
-    submitError.value = false
-    
-    // Reset form
-    Object.keys(form).forEach(key => {
-      form[key as keyof typeof form] = ''
+    const response = await fetch('https://formsubmit.co/ajax/nzr.dev.contact@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        message: form.message.trim(),
+        _subject: `Nuevo mensaje de ${form.name.trim()}`,
+        _replyto: form.email.trim(),
+        _template: 'table'
+      })
     })
-    
+
+    const result = await response.json() as { success?: boolean | string }
+    if (!response.ok || (result.success !== true && result.success !== 'true')) {
+      throw new Error('El servicio de correo rechazó el envío.')
+    }
+
+    submitMessage.value = '¡Mensaje enviado! Te responderé lo antes posible.'
+    form.name = ''
+    form.email = ''
+    form.message = ''
+    errors.name = ''
+    errors.email = ''
+    errors.message = ''
   } catch (error) {
-    console.error('Form submission error:', error)
-    submitMessage.value = 'No se pudo enviar el mensaje. Inténtalo de nuevo.'
+    submitMessage.value = 'No se pudo enviar el mensaje. Comprueba tu conexión e inténtalo de nuevo.'
     submitError.value = true
   } finally {
     isSubmitting.value = false
@@ -256,14 +224,8 @@ const handleSubmit = async () => {
   @include card-style;
   max-width: 600px;
   margin: 0 auto;
-  transition: var(--transition);
-  border: 2px solid transparent;
-
-  &:hover {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 10px var(--accent-color);
-    transform: translateY(-5px); 
-  }
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-color);
 }
 
 .contact-form {
@@ -317,38 +279,6 @@ const handleSubmit = async () => {
   width: 100%;
 }
 
-.social-links {
-  text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(100, 255, 218, 0.1);
-
-  &__title {
-    color: var(--text-color); 
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
-  }
-}
-
-.social-icons {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-}
-
-.social-icon {
-  svg {
-    width: 24px;
-    height: 24px;
-    stroke: var(--text-color); 
-    transition: all 0.3s ease;
-  }
-
-  &:hover svg {
-    stroke: var(--accent-color);
-    transform: scale(1.1); 
-  }
-}
-
 .error-message {
   color: #e53e3e;
   font-size: 0.875rem;
@@ -372,18 +302,6 @@ const handleSubmit = async () => {
     background: rgba(72, 187, 120, 0.1);
     color: #48bb78;
   }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 
 button:disabled {
