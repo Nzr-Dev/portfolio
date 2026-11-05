@@ -31,6 +31,7 @@ const texts = useTexts()
 .footer {
   @include card-style;
   border-radius: 0;
+  border-top: 1px solid var(--accent-color);
   box-shadow: var(--shadow-footer);
   animation: footer-shadow-breathe 3s ease-in-out infinite;
   text-align: center;

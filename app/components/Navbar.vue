@@ -91,6 +91,7 @@ onUnmounted(() => {
   right: 0;
   background: rgba(10, 25, 47, 0.8);
   backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--accent-color);
   box-shadow: var(--shadow-navbar);
   animation: navbar-shadow-breathe 3s ease-in-out infinite;
   z-index: 1000;
