@@ -33,6 +33,39 @@
   animation: neon-flicker 6.4s steps(1, end) infinite;
 }
 
+.navbar {
+  --shadow-breathe-start: var(--shadow-navbar);
+  --shadow-breathe-peak: 0 7px 14px -4px var(--accent-color),
+    0 12px 26px -8px var(--accent-color);
+  animation: shared-shadow-breathe 3s ease-in-out infinite;
+}
+
+.footer__viewport-glow {
+  --shadow-breathe-start: 0 -5px 10px -4px var(--accent-color),
+    0 -9px 20px -8px var(--accent-color);
+  --shadow-breathe-peak: 0 -7px 14px -4px var(--accent-color),
+    0 -12px 26px -8px var(--accent-color);
+  animation: shared-shadow-breathe 3s ease-in-out infinite;
+}
+
+@keyframes shared-shadow-breathe {
+  0%,
+  100% {
+    box-shadow: var(--shadow-breathe-start);
+  }
+
+  50% {
+    box-shadow: var(--shadow-breathe-peak);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .footer__viewport-glow {
+    animation: none;
+  }
+}
+
 @keyframes neon-flicker {
   0%, 2.2%, 13.2%, 46%, 77.3%, 100% {
     box-shadow: 0 0 6px var(--accent-color), 0 0 16px var(--accent-color),

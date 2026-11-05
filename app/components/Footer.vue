@@ -1,5 +1,10 @@
 <template>
-  <footer class="footer">
+  <footer ref="footerElement" class="footer">
+    <div
+      class="footer__viewport-glow"
+      :class="{ 'footer__viewport-glow--at-footer': footerVisible }"
+      aria-hidden="true"
+    ></div>
     <div class="footer__container">
       <p class="footer__copyright">
         {{ texts.footer.copyright }}
@@ -19,9 +24,25 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
 import { useTexts } from '@/composables/useTexts'
 
 const texts = useTexts()
+const footerElement = ref<HTMLElement | null>(null)
+const footerVisible = ref(false)
+let footerObserver: IntersectionObserver | undefined
+
+onMounted(() => {
+  if (!footerElement.value) return
+
+  footerObserver = new IntersectionObserver((entries) => {
+    const [entry] = entries
+    if (entry) footerVisible.value = entry.isIntersecting
+  })
+  footerObserver.observe(footerElement.value)
+})
+
+onUnmounted(() => footerObserver?.disconnect())
 </script>
 
 <style scoped lang="scss">
@@ -30,10 +51,8 @@ const texts = useTexts()
 
 .footer {
   @include card-style;
+  position: relative;
   border-radius: 0;
-  border-top: 1px solid var(--accent-color);
-  box-shadow: var(--shadow-footer);
-  animation: footer-shadow-breathe 3s ease-in-out infinite;
   text-align: center;
   margin-top: 2rem;
   padding: 1.5rem;
@@ -43,6 +62,25 @@ const texts = useTexts()
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+  }
+
+  &__viewport-glow {
+    position: fixed;
+    right: 0;
+    bottom: -63px;
+    left: 0;
+    height: 64px;
+    box-shadow: var(--shadow-footer);
+    pointer-events: none;
+    z-index: 999;
+
+    &--at-footer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: auto;
+      left: 0;
+    }
   }
 
   &__copyright {
@@ -90,25 +128,6 @@ const texts = useTexts()
     stroke: currentColor;
   }
 }
-
-@keyframes footer-shadow-breathe {
-  0%,
-  100% {
-    box-shadow: var(--shadow-footer);
-  }
-
-  50% {
-    box-shadow: 0 -7px 14px -4px var(--accent-color),
-      0 -12px 26px -8px var(--accent-color);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer {
-    animation: none;
-  }
-}
-
 
 @media (min-width: 768px) {
   .footer {

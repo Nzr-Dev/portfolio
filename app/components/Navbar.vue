@@ -91,23 +91,9 @@ onUnmounted(() => {
   right: 0;
   background: rgba(10, 25, 47, 0.8);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--accent-color);
   box-shadow: var(--shadow-navbar);
-  animation: navbar-shadow-breathe 3s ease-in-out infinite;
   z-index: 1000;
   padding: 0.75rem 0;
-}
-
-@keyframes navbar-shadow-breathe {
-  0%,
-  100% {
-    box-shadow: var(--shadow-navbar);
-  }
-
-  50% {
-    box-shadow: 0 7px 14px -4px var(--accent-color),
-      0 12px 26px -8px var(--accent-color);
-  }
 }
 
 @keyframes navbar-underline-flicker {
@@ -135,12 +121,6 @@ onUnmounted(() => {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .navbar,
-  .nav-link::after {
-    animation: none;
-  }
-}
 
 .nav-links {
   max-width: var(--navbar-content-max);
