@@ -13,9 +13,20 @@
       <div class="contact-card">
         <form 
           class="contact-form" 
-          @submit.prevent="handleSubmit"
+          action="https://formsubmit.io/f/918ffeb1-ffd3-4e84-bb43-e342ead81c17"
+          method="post"
+          @submit="handleSubmit"
           novalidate
         >
+          <input
+            type="text"
+            name="_formsubmit_id"
+            value=""
+            class="form-honeypot"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
 
           <div class="form-group">
             <label for="name" class="form-label">
@@ -23,6 +34,7 @@
             </label>
             <input
               id="name"
+              name="name"
               v-model="form.name"
               type="text"
               class="form-input"
@@ -48,6 +60,7 @@
             </label>
             <input
               id="email"
+              name="email"
               v-model="form.email"
               type="email"
               class="form-input"
@@ -73,6 +86,7 @@
             </label>
             <textarea
               id="message"
+              name="message"
               v-model="form.message"
               rows="4"
               class="form-textarea"
@@ -97,8 +111,7 @@
             class="btn btn--primary btn--full"
             :disabled="isSubmitting"
           >
-            <span v-if="isSubmitting">Enviando...</span>
-            <span v-else>{{ texts.contact.form.button }}</span>
+            {{ isSubmitting ? 'Enviando...' : texts.contact.form.button }}
           </button>
           
           <div 
@@ -163,52 +176,18 @@ const validateForm = (): boolean => {
   return !errors.name && !errors.email && !errors.message
 }
 
-const handleSubmit = async () => {
+const handleSubmit = (event: SubmitEvent) => {
   if (!validateForm()) {
+    event.preventDefault()
+    isSubmitting.value = false
     submitMessage.value = 'Por favor, corrige los errores anteriores.'
     submitError.value = true
     return
   }
 
   isSubmitting.value = true
-  submitMessage.value = ''
+  submitMessage.value = 'Enviando...'
   submitError.value = false
-
-  try {
-    const response = await fetch('https://formsubmit.co/ajax/nzr.dev.contact@gmail.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      body: JSON.stringify({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        message: form.message.trim(),
-        _subject: `Nuevo mensaje de ${form.name.trim()}`,
-        _replyto: form.email.trim(),
-        _template: 'table'
-      })
-    })
-
-    const result = await response.json() as { success?: boolean | string }
-    if (!response.ok || (result.success !== true && result.success !== 'true')) {
-      throw new Error('El servicio de correo rechazó el envío.')
-    }
-
-    submitMessage.value = '¡Mensaje enviado! Te responderé lo antes posible.'
-    form.name = ''
-    form.email = ''
-    form.message = ''
-    errors.name = ''
-    errors.email = ''
-    errors.message = ''
-  } catch (error) {
-    submitMessage.value = 'No se pudo enviar el mensaje. Comprueba tu conexión e inténtalo de nuevo.'
-    submitError.value = true
-  } finally {
-    isSubmitting.value = false
-  }
 }
 </script>
 
@@ -238,6 +217,18 @@ const handleSubmit = async () => {
 .form-group {
   display: flex;
   flex-direction: column;
+}
+
+.form-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .form-label {
@@ -304,8 +295,4 @@ const handleSubmit = async () => {
   }
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
 </style>

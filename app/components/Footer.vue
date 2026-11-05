@@ -15,9 +15,6 @@
         :aria-label="texts.footer.backToTop"
       >
         <span class="footer__button-text">Volver arriba</span>
-        <svg class="footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
-        </svg>
       </a>
     </div>
   </footer>
@@ -84,7 +81,7 @@ onUnmounted(() => footerObserver?.disconnect())
     color: var(--text-color);
     margin: 0;
     font-size: 0.9rem;
-    order: 1;
+    order: 2;
   }
 
   &__button {
@@ -101,7 +98,7 @@ onUnmounted(() => footerObserver?.disconnect())
     border: 2px solid transparent;
     font-weight: 600;
     font-size: 0.85rem;
-    order: 2; 
+    order: 1;
 
     &:hover {
       @include neon-shadow;
@@ -119,11 +116,6 @@ onUnmounted(() => footerObserver?.disconnect())
     display: inline-block;
   }
 
-  &__icon {
-    width: 1rem;
-    height: 1rem;
-    stroke: currentColor;
-  }
 }
 
 @media (min-width: 768px) {
