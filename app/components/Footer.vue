@@ -1,8 +1,8 @@
 <template>
   <footer ref="footerElement" class="footer">
     <div
+      v-if="!footerVisible"
       class="footer__viewport-glow"
-      :class="{ 'footer__viewport-glow--at-footer': footerVisible }"
       aria-hidden="true"
     ></div>
     <div class="footer__container">
@@ -53,6 +53,11 @@ onUnmounted(() => footerObserver?.disconnect())
   @include card-style;
   position: relative;
   border-radius: 0;
+  --shadow-breathe-start: var(--shadow-footer);
+  --shadow-breathe-peak: 0 -7px 14px -4px var(--accent-color),
+    0 -12px 26px -8px var(--accent-color);
+  box-shadow: var(--shadow-footer);
+  animation: shared-shadow-breathe 3s ease-in-out infinite;
   text-align: center;
   margin-top: 2rem;
   padding: 1.5rem;
@@ -73,14 +78,6 @@ onUnmounted(() => footerObserver?.disconnect())
     box-shadow: var(--shadow-footer);
     pointer-events: none;
     z-index: 999;
-
-    &--at-footer {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: auto;
-      left: 0;
-    }
   }
 
   &__copyright {
