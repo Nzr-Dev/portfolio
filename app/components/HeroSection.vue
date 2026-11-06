@@ -14,7 +14,7 @@
 
           <div class="hero__buttons">
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/nazariy-voronchiy-71626139b"
               class="btn btn--primary"
               aria-label="Visitar mi perfil de LinkedIn"
               target="_blank"
@@ -29,7 +29,7 @@
               <span>{{ texts.hero.ctaPrimary }}</span>
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/Nzr-Dev"
               class="btn btn--primary"
               aria-label="Visitar mi perfil de GitHub"
               target="_blank"

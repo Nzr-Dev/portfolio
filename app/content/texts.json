@@ -1,11 +1,11 @@
 {
   "hero": {
-    "name": "Nombre Apellido",
+    "name": "Nazariy Voronchiy",
     "title": "Desarrollador Web Full-Stack",
     "description": "Técnico Superior con experiencia en desarrollo y mantenimiento web de aplicaciones modernas. Acostumbrado al trabajo en equipo, a la resolución de incidencias técnicas y la creación de interfaces responsive y accesibles. Con interés en seguir creciendo profesionalmente tanto en Front-End como en Back-End.",
     "ctaPrimary": "LinkedIn",
     "ctaSecondary": "GitHub",
-    "imageAlt": "Foto de perfil de Nombre Apellido"
+    "imageAlt": "Foto de perfil de Nazariy Voronchiy"
   },
 
   "projects": {
@@ -16,7 +16,7 @@
         "description": "Selección de componentes que desarrollé durante mi etapa en Alebat Education para la web de Inspiria Dental.",
         "image": "/images/projects/alebat-education/main-card.png",
         "liveUrl": "/projects/alebat-education",
-        "buttonText": "Ver caso",
+        "buttonText": "Ver proyecto",
         "target": "_self"
       }
     ]
@@ -58,29 +58,64 @@
       "items": [
         {
           "title": "Desarrollo de Aplicaciones Web",
-          "organization": "FP Superior",
+          "organization": "I.E.S. Lázaro Cárdenas",
           "period": "2023 - 2025", 
-          "description": "",
+          "description": "Formación Profesional de Grado Superior",
+          "type": "education"
+        },
+        {
+          "title": "Curso de JavaScript",
+          "organization": "Udemy",
+          "period": "2025", 
+          "description": "Víctor Robles",
+          "type": "education"
+        },
+        {
+          "title": "Curso de TypeScript",
+          "organization": "Udemy",
+          "period": "2025", 
+          "description": "Nicolas Schurmann",
+          "type": "education"
+        },
+        {
+          "title": "Curso de Vue.js 3",
+          "organization": "Udemy",
+          "period": "2026", 
+          "description": "Fernando Herrera",
+          "type": "education"
+        },
+        {
+          "title": "Curso de PostgreSQL",
+          "organization": "Udemy",
+          "period": "2026", 
+          "description": "Daniel Carmona",
+          "type": "education"
+        },
+        {
+          "title": "Curso de Node.js",
+          "organization": "Udemy",
+          "period": "2026", 
+          "description": "Fernando Herrera",
+          "type": "education"
+        },
+        {
+          "title": "Curso de Nuxt.js 4",
+          "organization": "Udemy",
+          "period": "2026", 
+          "description": "Fernando Herrera",
           "type": "education"
         }
-
       ]
     },
+
     "work": {
       "title": "Experiencia Laboral",
       "items": [
         {
-          "title": "Desarrollador Frontend",
-          "organization": "Tech Solutions",
-          "period": "Enero 2021 - Presente",
-          "description": "Desarrollo y mantenimiento de aplicaciones web interactivas utilizando React y Redux. Colaboración con equipos de UI/UX para implementar diseños pixel-perfect.",
-          "type": "work"
-        },
-        {
-          "title": "Desarrollador Web Junior", 
-          "organization": "Innovate Co.",
-          "period": "Junio 2019 - Diciembre 2020",
-          "description": "Construcción de sitios web responsivos y optimizados para clientes de diversas industrias, utilizando principalmente HTML, CSS y JavaScript.",
+          "title": "Desarrollador Web",
+          "organization": "Alebat Education",
+          "period": "2025",
+          "description": "Desarrollo y mantenimiento de componentes web reutilizables utilizando Nuxt.js 4, TypeScript y Tailwind.\n Implementación de interfaces responsive y accesibles. Corrección de incidencias y optimización de funcionalidades web. Elaboración de documentación técnica de componentes y funcionalidades. Trabajo coordinado con otros departamentos para la integración de mejoras en la plataforma corporativa. Uso de Git/GitHub para control de versiones y seguimiento de cambios.",
           "type": "work"
         }
       ]
@@ -98,7 +133,8 @@
   },
 
   "footer": {
-    "copyright": "© 2026 Nombre Apellido. Todos los derechos reservados.",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "copyright": "© 2026 Nazariy Voronchiy. Todos los derechos reservados."
+    
   }
 }
