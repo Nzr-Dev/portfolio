@@ -1,24 +1,20 @@
 <template>
-  <article 
-    class="project-card"
-    role="article"
-    :aria-labelledby="`project-title-${index}`"
-  >
-    <div 
+  <article class="project-card" role="article" :aria-labelledby="`project-title-${index}`">
+    <div
       class="project-card__image"
       :style="{ backgroundImage: `url(${image})` }"
       role="img"
       :aria-label="`${texts.common.projects.imageAltPrefix} ${title}`"
-    ></div>
-    
+    />
+
     <div class="project-card__content">
       <div class="project-card__header">
         <h3 :id="`project-title-${index}`" class="project-card__title">
           {{ title }}
         </h3>
         <div class="project-card__actions">
-          <a 
-            :href="liveUrl" 
+          <a
+            :href="liveUrl"
             class="btn btn--primary"
             :target="target"
             :rel="target === '_blank' ? 'noopener noreferrer' : undefined"
@@ -28,10 +24,12 @@
           </a>
         </div>
       </div>
-      
+
       <p class="project-card__description">{{ description }}</p>
       <p v-if="technologies" class="project-card__technologies">
-        <strong class="project-card__technologies-label">{{ texts.common.projects.technologiesLabel }}:</strong>
+        <strong class="project-card__technologies-label"
+          >{{ texts.common.projects.technologiesLabel }}:</strong
+        >
         {{ technologies }}
       </p>
     </div>
@@ -53,18 +51,18 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  technologies: '',
-  target: '_blank',
-})
+  technologies: "",
+  target: "_blank",
+});
 
-const texts = useTexts()
+const texts = useTexts();
 </script>
 
 <style scoped lang="scss">
 .project-card {
   background: var(--card-color);
   border-radius: var(--border-radius);
-  padding: 2.5rem; 
+  padding: 2.5rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -94,7 +92,7 @@ const texts = useTexts()
 
   &__title {
     font-size: 1.75rem;
-    font-weight: 700; 
+    font-weight: 700;
     color: var(--text-color);
     margin: 0;
   }
@@ -144,7 +142,7 @@ const texts = useTexts()
 @media (max-width: 480px) {
   .project-card {
     padding: 2rem;
-    
+
     &__header {
       flex-direction: column;
       align-items: flex-start;
@@ -153,7 +151,7 @@ const texts = useTexts()
 
     &__actions {
       width: 100%;
-      
+
       .btn {
         width: 10rem;
       }

@@ -1,5 +1,9 @@
 <template>
-  <div class="tech-card" role="listitem" :aria-label="`${texts.common.technologies.ariaLabelPrefix}: ${name}`">
+  <div
+    class="tech-card"
+    role="listitem"
+    :aria-label="`${texts.common.technologies.ariaLabelPrefix}: ${name}`"
+  >
     <div class="tech-card__image-container">
       <img
         :src="image"
@@ -30,7 +34,6 @@ const handleImageError = (event: Event) => {
   console.warn(`Failed to load technology image: ${target.src}`);
   target.style.display = "none";
 };
-
 </script>
 
 <style scoped lang="scss">
@@ -98,12 +101,10 @@ const handleImageError = (event: Event) => {
   }
 }
 
-/* En desktop, las tarjetas se expanden para llenar el espacio disponible */
 @media (min-width: 1024px) {
   .tech-card {
     padding: 2rem 1rem;
     min-height: 160px;
-    /* Eliminamos max-width para permitir que se expandan */
   }
 
   .tech-card__image-container {

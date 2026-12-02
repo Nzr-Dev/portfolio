@@ -1,10 +1,5 @@
 <template>
-  <section
-    id="home"
-    class="hero"
-    role="banner"
-    aria-labelledby="hero-heading"
-  >
+  <section id="home" class="hero" role="banner" aria-labelledby="hero-heading">
     <div class="hero__container">
       <div class="hero__content">
         <div class="hero__text">
@@ -78,7 +73,7 @@ const texts = useTexts();
     max-width: var(--max-width);
     margin: 0 auto;
     width: 100%;
-    padding: 0 1rem; /* Añadimos padding interno */
+    padding: 0 1rem;
   }
 
   &__content {
@@ -152,7 +147,6 @@ const texts = useTexts();
       flex: none;
       object-fit: contain;
     }
-
   }
 
   &__image {
@@ -180,7 +174,6 @@ const texts = useTexts();
   }
 }
 
-/* Tablets */
 @media (min-width: 640px) {
   .hero {
     padding: 6rem 1.5rem 2rem;
@@ -210,7 +203,6 @@ const texts = useTexts();
   }
 }
 
-/* Desktop */
 @media (min-width: 768px) {
   .hero {
     &__content {
@@ -257,7 +249,6 @@ const texts = useTexts();
   }
 }
 
-/* Desktop grande */
 @media (min-width: 1024px) {
   .hero {
     &__content {
@@ -266,7 +257,6 @@ const texts = useTexts();
   }
 }
 
-/* Pantallas muy pequeñas */
 @media (max-width: 480px) {
   .hero {
     padding: 5rem 0.5rem 2rem;
@@ -310,7 +300,6 @@ const texts = useTexts();
   }
 }
 
-/* Pantallas extremadamente pequeñas */
 @media (max-width: 360px) {
   .hero {
     padding: 4rem 0.5rem 2rem;

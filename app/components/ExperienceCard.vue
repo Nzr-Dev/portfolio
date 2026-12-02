@@ -1,31 +1,21 @@
 <template>
   <div class="experience-card">
     <h3 class="experience-card__title">{{ title }}</h3>
-    
+
     <div class="timeline">
-      <div 
-        v-for="(item, index) in items" 
-        :key="index"
-        class="timeline__item"
-      >
+      <div v-for="(item, index) in items" :key="index" class="timeline__item">
         <div class="timeline__marker">
           <div class="timeline__icon">
             <span>{{ index + 1 }}</span>
           </div>
-          <div 
-            v-if="index !== items.length - 1" 
-            class="timeline__connector"
-          ></div>
+          <div v-if="index !== items.length - 1" class="timeline__connector" />
         </div>
-        
+
         <div class="timeline__content">
           <h4 class="timeline__title">{{ item.title }}</h4>
           <p class="timeline__organization">{{ item.organization }}</p>
           <p class="timeline__period">{{ item.period }}</p>
-          <p 
-            v-if="item.description"
-            class="timeline__description"
-          >
+          <p v-if="item.description" class="timeline__description">
             {{ item.description }}
           </p>
         </div>
@@ -35,7 +25,6 @@
 </template>
 
 <script setup lang="ts">
-
 interface TimelineItem {
   title: string;
   organization: string;
@@ -60,7 +49,7 @@ defineProps<Props>();
   border: 2px solid var(--accent-color);
   box-shadow: 0 0 10px var(--accent-color);
   height: 100%;
-  min-height: 420px; 
+  min-height: 420px;
 
   .experience-card__title {
     font-size: 1.75rem;
@@ -75,7 +64,7 @@ defineProps<Props>();
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  flex-grow: 1; 
+  flex-grow: 1;
 
   &__item {
     display: flex;
@@ -141,19 +130,19 @@ defineProps<Props>();
     font-size: 0.9rem;
     line-height: 1.5;
     margin: 0;
-    flex-grow: 1; 
+    flex-grow: 1;
   }
 }
 
 @media (max-width: 767px) {
   .experience-card {
-    min-height: 380px; 
+    min-height: 380px;
   }
 }
 
 @media (min-width: 1024px) {
   .experience-card {
-    min-height: 450px; 
+    min-height: 450px;
   }
 }
 </style>

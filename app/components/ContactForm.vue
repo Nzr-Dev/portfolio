@@ -1,22 +1,17 @@
 <template>
-  <section 
-    id="contact" 
-    class="section" 
-    role="region"
-    aria-labelledby="contact-heading"
-  >
+  <section id="contact" class="section" role="region" aria-labelledby="contact-heading">
     <div class="section__container">
       <h2 id="contact-heading" class="section__title contact-title">
         {{ texts.contact.title }}
       </h2>
-      
+
       <div class="contact-card">
-        <form 
-          class="contact-form" 
+        <form
+          class="contact-form"
           action="https://formsubmit.io/f/918ffeb1-ffd3-4e84-bb43-e342ead81c17"
           method="post"
-          @submit="handleSubmit"
           novalidate
+          @submit="handleSubmit"
         >
           <input
             type="text"
@@ -34,161 +29,141 @@
             </label>
             <input
               id="name"
-              name="name"
               v-model="form.name"
+              name="name"
               type="text"
               class="form-input"
-              :class="{ 'error': errors.name }"
+              :class="{ error: errors.name }"
               required
               :aria-invalid="errors.name ? 'true' : 'false'"
               :aria-describedby="errors.name ? 'name-error' : undefined"
               @blur="validateField('name')"
             />
-            <span 
-              v-if="errors.name" 
-              id="name-error" 
-              class="error-message"
-              role="alert"
-            >
+            <span v-if="errors.name" id="name-error" class="error-message" role="alert">
               {{ errors.name }}
             </span>
           </div>
-          
+
           <div class="form-group">
             <label for="email" class="form-label">
               {{ texts.contact.form.email }}
             </label>
             <input
               id="email"
-              name="email"
               v-model="form.email"
+              name="email"
               type="email"
               class="form-input"
-              :class="{ 'error': errors.email }"
+              :class="{ error: errors.email }"
               required
               :aria-invalid="errors.email ? 'true' : 'false'"
               :aria-describedby="errors.email ? 'email-error' : undefined"
               @blur="validateField('email')"
             />
-            <span 
-              v-if="errors.email" 
-              id="email-error" 
-              class="error-message"
-              role="alert"
-            >
+            <span v-if="errors.email" id="email-error" class="error-message" role="alert">
               {{ errors.email }}
             </span>
           </div>
-          
+
           <div class="form-group">
             <label for="message" class="form-label">
               {{ texts.contact.form.message }}
             </label>
             <textarea
               id="message"
-              name="message"
               v-model="form.message"
+              name="message"
               rows="4"
               class="form-textarea"
-              :class="{ 'error': errors.message }"
+              :class="{ error: errors.message }"
               required
               :aria-invalid="errors.message ? 'true' : 'false'"
               :aria-describedby="errors.message ? 'message-error' : undefined"
               @blur="validateField('message')"
-            ></textarea>
-            <span 
-              v-if="errors.message" 
-              id="message-error" 
-              class="error-message"
-              role="alert"
-            >
+            />
+            <span v-if="errors.message" id="message-error" class="error-message" role="alert">
               {{ errors.message }}
             </span>
           </div>
-          
-          <button 
-            type="submit" 
-            class="btn btn--primary btn--full"
-            :disabled="isSubmitting"
-          >
+
+          <button type="submit" class="btn btn--primary btn--full" :disabled="isSubmitting">
             {{ isSubmitting ? texts.contact.form.sending : texts.contact.form.button }}
           </button>
-          
-          <div 
-            v-if="submitMessage" 
+
+          <div
+            v-if="submitMessage"
             class="submit-message"
-            :class="{ 'error': submitError }"
+            :class="{ error: submitError }"
             role="alert"
           >
             {{ submitMessage }}
           </div>
         </form>
-        
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
-import { useTexts } from '@/composables/useTexts'
+import { reactive, ref } from "vue";
+import { useTexts } from "@/composables/useTexts";
 
-const texts = useTexts()
+const texts = useTexts();
 
 const form = reactive({
-  name: '',
-  email: '',
-  message: ''
-})
+  name: "",
+  email: "",
+  message: "",
+});
 
 const errors = reactive({
-  name: '',
-  email: '',
-  message: ''
-})
+  name: "",
+  email: "",
+  message: "",
+});
 
-const isSubmitting = ref(false)
-const submitMessage = ref('')
-const submitError = ref(false)
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const isSubmitting = ref(false);
+const submitMessage = ref("");
+const submitError = ref(false);
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const validateField = (field: keyof typeof errors) => {
-  const value = form[field].trim()
-  
+  const value = form[field].trim();
+
   switch (field) {
-    case 'name':
-      errors.name = value.length < 2 ? texts.contact.form.validation.nameTooShort : ''
-      break
-    case 'email':
-      errors.email = !emailRegex.test(value) ? texts.contact.form.validation.emailInvalid : ''
-      break
-    case 'message':
-      errors.message = value.length < 10 ? texts.contact.form.validation.messageTooShort : ''
-      break
+    case "name":
+      errors.name = value.length < 2 ? texts.contact.form.validation.nameTooShort : "";
+      break;
+    case "email":
+      errors.email = !emailRegex.test(value) ? texts.contact.form.validation.emailInvalid : "";
+      break;
+    case "message":
+      errors.message = value.length < 10 ? texts.contact.form.validation.messageTooShort : "";
+      break;
   }
-}
+};
 
 const validateForm = (): boolean => {
-  validateField('name')
-  validateField('email')
-  validateField('message')
-  
-  return !errors.name && !errors.email && !errors.message
-}
+  validateField("name");
+  validateField("email");
+  validateField("message");
+
+  return !errors.name && !errors.email && !errors.message;
+};
 
 const handleSubmit = (event: SubmitEvent) => {
   if (!validateForm()) {
-    event.preventDefault()
-    isSubmitting.value = false
-    submitMessage.value = texts.contact.form.validation.correctErrors
-    submitError.value = true
-    return
+    event.preventDefault();
+    isSubmitting.value = false;
+    submitMessage.value = texts.contact.form.validation.correctErrors;
+    submitError.value = true;
+    return;
   }
 
-  isSubmitting.value = true
-  submitMessage.value = texts.contact.form.sending
-  submitError.value = false
-}
+  isSubmitting.value = true;
+  submitMessage.value = texts.contact.form.sending;
+  submitError.value = false;
+};
 </script>
 
 <style scoped lang="scss">
@@ -230,7 +205,7 @@ const handleSubmit = (event: SubmitEvent) => {
 
 .form-label {
   font-size: 0.9rem;
-  color: var(--text-color); 
+  color: var(--text-color);
   margin-bottom: 0.5rem;
   font-weight: 500;
 }
@@ -280,16 +255,15 @@ const handleSubmit = (event: SubmitEvent) => {
   border-radius: 0.5rem;
   text-align: center;
   font-weight: 500;
-  
+
   &.error {
     background: rgba(229, 62, 62, 0.1);
     color: #e53e3e;
   }
-  
+
   &:not(.error) {
     background: rgba(72, 187, 120, 0.1);
     color: #48bb78;
   }
 }
-
 </style>

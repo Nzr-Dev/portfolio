@@ -1,5 +1,6 @@
 {
   "seoTitle": "Nazariy Voronchiy | Desarrollador Web Full-Stack",
+  "seoDescription": "Portfolio de Nazariy Voronchiy, desarrollador web full-stack. Descubre sus proyectos, tecnologías y experiencia en desarrollo de aplicaciones web.",
   "hero": {
     "name": "Nazariy Voronchiy",
     "title": "Desarrollador Web Full-Stack",
@@ -8,7 +9,6 @@
     "ctaSecondary": "GitHub",
     "imageAlt": "Foto de perfil de Nazariy Voronchiy"
   },
-
   "projects": {
     "title": "Proyectos",
     "items": [
@@ -32,35 +32,101 @@
       }
     ]
   },
-
-"technologies": {
-  "title": "Tecnologías",
-  "items": [
-    { "name": "HTML 5", "image": "/images/technologies/html-logo.svg", "alt": "Logo HTML 5" },
-    { "name": "CSS 3", "image": "/images/technologies/css-logo.svg", "alt": "Logo CSS 3" },
-    { "name": "Sass", "image": "/images/technologies/sass-logo.svg", "alt": "Logo Sass" },
-    { "name": "Tailwind CSS", "image": "/images/technologies/tailwind-logo.svg", "alt": "Logo Tailwind CSS" },
-
-    { "name": "JavaScript", "image": "/images/technologies/javascript-logo.svg", "alt": "Logo JavaScript" },
-    { "name": "TypeScript", "image": "/images/technologies/typescript-logo.svg", "alt": "Logo TypeScript" },
-    { "name": "PHP", "image": "/images/technologies/php-logo.svg", "alt": "Logo PHP" },
-    { "name": "Java", "image": "/images/technologies/java-logo.svg", "alt": "Logo Java" },
-    
-    { "name": "Vue.js 3", "image": "/images/technologies/vue-logo.svg", "alt": "Logo Vue.js 3" },
-    { "name": "Nuxt.js 4", "image": "/images/technologies/nuxt-logo.svg", "alt": "Logo Nuxt.js 4" },
-    { "name": "Visual Studio Code", "image": "/images/technologies/vscode-logo.svg", "alt": "Logo Visual Studio Code" },
-    { "name": "WordPress", "image": "/images/technologies/wordpress-logo.svg", "alt": "Logo WordPress" },
-
-    { "name": "Node.js", "image": "/images/technologies/node-logo.svg", "alt": "Logo Node.js" },
-    { "name": "PostgreSQL", "image": "/images/technologies/postgresql-logo.svg", "alt": "Logo PostgreSQL" },
-    { "name": "MongoDB", "image": "/images/technologies/mongodb-logo.svg", "alt": "Logo MongoDB" },
-    { "name": "MySQL", "image": "/images/technologies/mysql-logo.svg", "alt": "Logo MySQL" },
-
-    { "name": "Git", "image": "/images/technologies/git-logo.svg", "alt": "Logo Git" },
-    { "name": "GitHub", "image": "/images/technologies/github-logo.svg", "alt": "Logo GitHub" }
-  ]
-},
-
+  "technologies": {
+    "title": "Tecnologías",
+    "items": [
+      {
+        "name": "HTML 5",
+        "image": "/images/technologies/html-logo.svg",
+        "alt": "Logo HTML 5"
+      },
+      {
+        "name": "CSS 3",
+        "image": "/images/technologies/css-logo.svg",
+        "alt": "Logo CSS 3"
+      },
+      {
+        "name": "Sass",
+        "image": "/images/technologies/sass-logo.svg",
+        "alt": "Logo Sass"
+      },
+      {
+        "name": "Tailwind CSS",
+        "image": "/images/technologies/tailwind-logo.svg",
+        "alt": "Logo Tailwind CSS"
+      },
+      {
+        "name": "JavaScript",
+        "image": "/images/technologies/javascript-logo.svg",
+        "alt": "Logo JavaScript"
+      },
+      {
+        "name": "TypeScript",
+        "image": "/images/technologies/typescript-logo.svg",
+        "alt": "Logo TypeScript"
+      },
+      {
+        "name": "PHP",
+        "image": "/images/technologies/php-logo.svg",
+        "alt": "Logo PHP"
+      },
+      {
+        "name": "Java",
+        "image": "/images/technologies/java-logo.svg",
+        "alt": "Logo Java"
+      },
+      {
+        "name": "Vue.js 3",
+        "image": "/images/technologies/vue-logo.svg",
+        "alt": "Logo Vue.js 3"
+      },
+      {
+        "name": "Nuxt.js 4",
+        "image": "/images/technologies/nuxt-logo.svg",
+        "alt": "Logo Nuxt.js 4"
+      },
+      {
+        "name": "Visual Studio Code",
+        "image": "/images/technologies/vscode-logo.svg",
+        "alt": "Logo Visual Studio Code"
+      },
+      {
+        "name": "WordPress",
+        "image": "/images/technologies/wordpress-logo.svg",
+        "alt": "Logo WordPress"
+      },
+      {
+        "name": "Node.js",
+        "image": "/images/technologies/node-logo.svg",
+        "alt": "Logo Node.js"
+      },
+      {
+        "name": "PostgreSQL",
+        "image": "/images/technologies/postgresql-logo.svg",
+        "alt": "Logo PostgreSQL"
+      },
+      {
+        "name": "MongoDB",
+        "image": "/images/technologies/mongodb-logo.svg",
+        "alt": "Logo MongoDB"
+      },
+      {
+        "name": "MySQL",
+        "image": "/images/technologies/mysql-logo.svg",
+        "alt": "Logo MySQL"
+      },
+      {
+        "name": "Git",
+        "image": "/images/technologies/git-logo.svg",
+        "alt": "Logo Git"
+      },
+      {
+        "name": "GitHub",
+        "image": "/images/technologies/github-logo.svg",
+        "alt": "Logo GitHub"
+      }
+    ]
+  },
   "experience": {
     "title": "Experiencia",
     "education": {
@@ -69,55 +135,54 @@
         {
           "title": "Desarrollo de Aplicaciones Web",
           "organization": "I.E.S. Lázaro Cárdenas",
-          "period": "2023 - 2025", 
+          "period": "2023 - 2025",
           "description": "Formación Profesional de Grado Superior",
           "type": "education"
         },
         {
           "title": "Curso de JavaScript",
           "organization": "Udemy",
-          "period": "2025", 
+          "period": "2025",
           "description": "Víctor Robles",
           "type": "education"
         },
         {
           "title": "Curso de TypeScript",
           "organization": "Udemy",
-          "period": "2025", 
+          "period": "2025",
           "description": "Nicolas Schurmann",
           "type": "education"
         },
         {
           "title": "Curso de Vue.js 3",
           "organization": "Udemy",
-          "period": "2026", 
+          "period": "2026",
           "description": "Fernando Herrera",
           "type": "education"
         },
         {
           "title": "Curso de PostgreSQL",
           "organization": "Udemy",
-          "period": "2026", 
+          "period": "2026",
           "description": "Daniel Carmona",
           "type": "education"
         },
         {
           "title": "Curso de Node.js",
           "organization": "Udemy",
-          "period": "2026", 
+          "period": "2026",
           "description": "Fernando Herrera",
           "type": "education"
         },
         {
           "title": "Curso de Nuxt.js 4",
           "organization": "Udemy",
-          "period": "2026", 
+          "period": "2026",
           "description": "Fernando Herrera",
           "type": "education"
         }
       ]
     },
-
     "work": {
       "title": "Experiencia Laboral",
       "items": [
@@ -131,12 +196,11 @@
       ]
     }
   },
-
   "contact": {
     "title": "Contacto",
     "form": {
       "name": "Nombre",
-      "email": "Correo Electrónico", 
+      "email": "Correo Electrónico",
       "message": "Mensaje",
       "button": "Enviar Mensaje",
       "sending": "Enviando...",

@@ -33,16 +33,15 @@
 
 .navbar {
   --shadow-breathe-start: var(--shadow-navbar);
-  --shadow-breathe-peak: 0 7px 14px -4px var(--accent-color),
-    0 12px 26px -8px var(--accent-color);
+  --shadow-breathe-peak: 0 7px 14px -4px var(--accent-color), 0 12px 26px -8px var(--accent-color);
   animation: shared-shadow-breathe 3s ease-in-out infinite;
 }
 
 .footer__viewport-glow {
-  --shadow-breathe-start: 0 -5px 10px -4px var(--accent-color),
-    0 -9px 20px -8px var(--accent-color);
-  --shadow-breathe-peak: 0 -7px 14px -4px var(--accent-color),
-    0 -12px 26px -8px var(--accent-color);
+  --shadow-breathe-start:
+    0 -5px 10px -4px var(--accent-color), 0 -9px 20px -8px var(--accent-color);
+  --shadow-breathe-peak:
+    0 -7px 14px -4px var(--accent-color), 0 -12px 26px -8px var(--accent-color);
   animation: shared-shadow-breathe 3s ease-in-out infinite;
 }
 
@@ -66,26 +65,46 @@
 }
 
 @keyframes neon-flicker {
-  0%, 2.2%, 13.2%, 46%, 77.3%, 100% {
-    box-shadow: 0 0 6px var(--accent-color), 0 0 16px var(--accent-color),
+  0%,
+  2.2%,
+  13.2%,
+  46%,
+  77.3%,
+  100% {
+    box-shadow:
+      0 0 6px var(--accent-color),
+      0 0 16px var(--accent-color),
       0 0 22px var(--accent-color);
   }
 
-  0.3%, 11.4%, 44.5%, 76.1% {
+  0.3%,
+  11.4%,
+  44.5%,
+  76.1% {
     box-shadow: 0 0 2px var(--accent-color);
   }
 
-  0.7%, 12%, 74.5% {
+  0.7%,
+  12%,
+  74.5% {
     box-shadow: none;
   }
 
-  1.1%, 12.7%, 45.2%, 75%, 76.6% {
-    box-shadow: 0 0 12px var(--accent-color), 0 0 28px var(--accent-color),
+  1.1%,
+  12.7%,
+  45.2%,
+  75%,
+  76.6% {
+    box-shadow:
+      0 0 12px var(--accent-color),
+      0 0 28px var(--accent-color),
       0 0 40px var(--accent-color);
   }
 
   76% {
-    box-shadow: 0 0 4px var(--accent-color), 0 0 9px var(--accent-color);
+    box-shadow:
+      0 0 4px var(--accent-color),
+      0 0 9px var(--accent-color);
   }
 }
 

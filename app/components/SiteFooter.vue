@@ -1,16 +1,12 @@
 <template>
   <footer ref="footerElement" class="footer">
-    <div
-      v-if="!footerVisible"
-      class="footer__viewport-glow"
-      aria-hidden="true"
-    ></div>
+    <div v-if="!footerVisible" class="footer__viewport-glow" aria-hidden="true" />
     <div class="footer__container">
       <p class="footer__copyright">
         {{ texts.common.footer.copyright }}
       </p>
-      <a 
-        href="/#home" 
+      <a
+        href="/#home"
         class="btn btn--primary footer__button"
         :aria-label="texts.common.footer.backToTop"
       >
@@ -21,25 +17,25 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue"
-import { useTexts } from '@/composables/useTexts'
+import { onMounted, onUnmounted, ref } from "vue";
+import { useTexts } from "@/composables/useTexts";
 
-const texts = useTexts()
-const footerElement = ref<HTMLElement | null>(null)
-const footerVisible = ref(false)
-let footerObserver: IntersectionObserver | undefined
+const texts = useTexts();
+const footerElement = ref<HTMLElement | null>(null);
+const footerVisible = ref(false);
+let footerObserver: IntersectionObserver | undefined;
 
 onMounted(() => {
-  if (!footerElement.value) return
+  if (!footerElement.value) return;
 
   footerObserver = new IntersectionObserver((entries) => {
-    const [entry] = entries
-    if (entry) footerVisible.value = entry.isIntersecting
-  })
-  footerObserver.observe(footerElement.value)
-})
+    const [entry] = entries;
+    if (entry) footerVisible.value = entry.isIntersecting;
+  });
+  footerObserver.observe(footerElement.value);
+});
 
-onUnmounted(() => footerObserver?.disconnect())
+onUnmounted(() => footerObserver?.disconnect());
 </script>
 
 <style scoped lang="scss">
@@ -48,8 +44,8 @@ onUnmounted(() => footerObserver?.disconnect())
   position: relative;
   border-radius: 0;
   --shadow-breathe-start: var(--shadow-footer);
-  --shadow-breathe-peak: 0 -7px 14px -4px var(--accent-color),
-    0 -12px 26px -8px var(--accent-color);
+  --shadow-breathe-peak:
+    0 -7px 14px -4px var(--accent-color), 0 -12px 26px -8px var(--accent-color);
   box-shadow: var(--shadow-footer);
   animation: shared-shadow-breathe 3s ease-in-out infinite;
   text-align: center;
@@ -94,13 +90,12 @@ onUnmounted(() => footerObserver?.disconnect())
   &__button-text {
     display: inline-block;
   }
-
 }
 
 @media (min-width: 768px) {
   .footer {
     &__container {
-      flex-direction: column; 
+      flex-direction: column;
       justify-content: center;
       text-align: center;
     }

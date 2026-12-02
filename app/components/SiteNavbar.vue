@@ -18,11 +18,10 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
-import { useRoute } from "vue-router";
 import { useTexts } from "@/composables/useTexts";
 
 const route = useRoute();
-const texts = useTexts()
+const texts = useTexts();
 
 const navigationLinks = [
   { id: "home", href: "#home", text: texts.common.navigation.home },
@@ -36,7 +35,7 @@ const activeSection = ref("home");
 let sections: HTMLElement[] = [];
 let pendingSectionId: string | null = null;
 
-const getLinkHref = (href: string) => route.path === "/" ? href : `/${href}`;
+const getLinkHref = (href: string) => (route.path === "/" ? href : `/${href}`);
 
 const setActiveSection = (sectionId: string) => {
   activeSection.value = sectionId;
@@ -52,7 +51,9 @@ const updateActiveSection = () => {
     const pendingSection = sections.find((section) => section.id === pendingSectionId);
     const pendingBounds = pendingSection?.getBoundingClientRect();
     const targetReached =
-      pendingBounds && pendingBounds.top <= activationPoint && pendingBounds.bottom > activationPoint;
+      pendingBounds &&
+      pendingBounds.top <= activationPoint &&
+      pendingBounds.bottom > activationPoint;
 
     if (!targetReached && !reachedPageEnd) return;
     pendingSectionId = null;
@@ -104,30 +105,48 @@ onUnmounted(() => {
 }
 
 @keyframes navbar-underline-flicker {
-  0%, 2.2%, 13.2%, 46%, 77.3%, 100% {
+  0%,
+  2.2%,
+  13.2%,
+  46%,
+  77.3%,
+  100% {
     box-shadow: var(--glow-navbar-active);
   }
 
-  0.3%, 11.4%, 44.5%, 76.1% {
-    box-shadow: 0 -1px 5px var(--accent-color),
-      0 -4px 11px var(--accent-color), 0 -9px 20px var(--accent-color);
+  0.3%,
+  11.4%,
+  44.5%,
+  76.1% {
+    box-shadow:
+      0 -1px 5px var(--accent-color),
+      0 -4px 11px var(--accent-color),
+      0 -9px 20px var(--accent-color);
   }
 
-  0.7%, 12%, 74.5% {
+  0.7%,
+  12%,
+  74.5% {
     box-shadow: 0 -1px 3px var(--accent-color);
   }
 
-  1.1%, 12.7%, 45.2%, 75%, 76.6% {
-    box-shadow: 0 -4px 16px var(--accent-color),
-      0 -12px 32px var(--accent-color), 0 -24px 52px var(--accent-color);
+  1.1%,
+  12.7%,
+  45.2%,
+  75%,
+  76.6% {
+    box-shadow:
+      0 -4px 16px var(--accent-color),
+      0 -12px 32px var(--accent-color),
+      0 -24px 52px var(--accent-color);
   }
 
   76% {
-    box-shadow: 0 -2px 6px var(--accent-color),
+    box-shadow:
+      0 -2px 6px var(--accent-color),
       0 -7px 17px var(--accent-color);
   }
 }
-
 
 .nav-links {
   max-width: var(--navbar-content-max);
@@ -146,7 +165,6 @@ onUnmounted(() => {
   transition: all 0.3s ease;
   text-decoration: none;
   padding: 0.4rem 0.1rem;
-  /* Tamaño de letra máximo posible con responsividad garantizada */
   font-size: clamp(0.75rem, 3.5vw, 1.1rem);
   position: relative;
   -webkit-tap-highlight-color: transparent;
@@ -181,7 +199,6 @@ onUnmounted(() => {
   }
 }
 
-/* Ajustes progresivos que maximizan el tamaño de letra */
 @media (max-width: 1024px) {
   .nav-links {
     gap: 0.4rem;
@@ -248,7 +265,6 @@ onUnmounted(() => {
   }
 }
 
-/* Para pantallas muy grandes, tamaño máximo fijo */
 @media (min-width: 1400px) {
   .nav-link {
     font-size: 1.1rem;

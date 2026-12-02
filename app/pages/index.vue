@@ -15,7 +15,16 @@ import { useTexts } from "@/composables/useTexts";
 
 const texts = useTexts();
 
-useHead({
+useSeoMeta({
   title: texts.seoTitle,
+  description: texts.seoDescription,
+  ogTitle: texts.seoTitle,
+  ogDescription: texts.seoDescription,
+  ogType: "website",
+  ogSiteName: "Nazariy Voronchiy",
+  ogLocale: "es_ES",
+  twitterCard: "summary",
+  twitterTitle: texts.seoTitle,
+  twitterDescription: texts.seoDescription,
 });
 </script>

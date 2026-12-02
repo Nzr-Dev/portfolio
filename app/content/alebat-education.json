@@ -1,15 +1,28 @@
 {
   "seoTitle": "Componentes para Inspiria Dental | Alebat Education",
+  "seoDescription": "Selección de componentes que desarrollé para Inspiria Dental durante mi etapa en Alebat Education, con capturas y enlaces a las páginas donde se utilizan.",
   "backToProjects": "Volver a proyectos",
   "eyebrow": "Alebat Education · Cliente: Inspiria Dental",
   "title": "Componentes desarrollados para Inspiria Dental",
   "intro": "Durante mi etapa en Alebat Education desarrollé estos componentes para Inspiria Dental. Aquí muestro las piezas en las que trabajé; el resto de cada web fue desarrollado por el equipo.",
   "inspiriaSectionTitle": "Páginas de Inspiria Dental",
   "inspiriaPages": [
-    { "name": "Inicio", "url": "https://inspiriadental.com/" },
-    { "name": "Channels", "url": "https://inspiriadental.com/channels" },
-    { "name": "Contenidos", "url": "https://inspiriadental.com/contenidos" },
-    { "name": "Protagonistas", "url": "https://inspiriadental.com/protagonistas" }
+    {
+      "name": "Inicio",
+      "url": "https://inspiriadental.com/"
+    },
+    {
+      "name": "Channels",
+      "url": "https://inspiriadental.com/channels"
+    },
+    {
+      "name": "Contenidos",
+      "url": "https://inspiriadental.com/contenidos"
+    },
+    {
+      "name": "Protagonistas",
+      "url": "https://inspiriadental.com/protagonistas"
+    }
   ],
   "componentsSectionTitle": "Componentes",
   "components": [
@@ -65,11 +78,29 @@
   "alebatSectionTitle": "Otras webs de Alebat Education",
   "alebatSectionIntro": "Los componentes también se utilizaron en plataformas de otros ámbitos:",
   "alebatSites": [
-    { "name": "Traumatología", "url": "https://traumatologia.alebateducation.com/" },
-    { "name": "Oncología", "url": "https://oncologia.alebateducation.com/" },
-    { "name": "Cirugía", "url": "https://cirugia.alebateducation.com/" },
-    { "name": "Edificio Hospital", "url": "https://edificiohospital.alebateducation.com/" },
-    { "name": "Emergencias", "url": "https://emergencias.alebateducation.com/" },
-    { "name": "Salud mental", "url": "https://salud-mental.alebateducation.com/" }
+    {
+      "name": "Traumatología",
+      "url": "https://traumatologia.alebateducation.com/"
+    },
+    {
+      "name": "Oncología",
+      "url": "https://oncologia.alebateducation.com/"
+    },
+    {
+      "name": "Cirugía",
+      "url": "https://cirugia.alebateducation.com/"
+    },
+    {
+      "name": "Edificio Hospital",
+      "url": "https://edificiohospital.alebateducation.com/"
+    },
+    {
+      "name": "Emergencias",
+      "url": "https://emergencias.alebateducation.com/"
+    },
+    {
+      "name": "Salud mental",
+      "url": "https://salud-mental.alebateducation.com/"
+    }
   ]
 }
