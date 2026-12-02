@@ -52,9 +52,6 @@ defineProps<Props>();
 </script>
 
 <style scoped lang="scss">
-@import "@/assets/scss/variables";
-@import "@/assets/scss/mixins";
-
 .experience-card {
   @include card-style;
   display: flex;

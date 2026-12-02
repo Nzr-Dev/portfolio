@@ -1,4 +1,5 @@
 {
+  "seoTitle": "Nazariy Voronchiy | Desarrollador Web Full-Stack",
   "hero": {
     "name": "Nazariy Voronchiy",
     "title": "Desarrollador Web Full-Stack",
@@ -12,8 +13,18 @@
     "title": "Proyectos",
     "items": [
       {
+        "title": "DiceRoulette",
+        "description": "Aplicación web personal, multidioma y adaptable a cualquier pantalla para crear dados, ruletas, contadores y temporizadores personalizados. Funciona sin registro y guarda las creaciones en el navegador; al iniciar sesión con Google, las sincroniza en la nube. También se puede instalar en el móvil y usar sin conexión.",
+        "technologies": "Nuxt, Vue, TypeScript, PostgreSQL (Neon), Google Sign-In, Vercel",
+        "image": "/images/projects/diceroulette-preview.png",
+        "liveUrl": "https://diceroulette.vercel.app/es",
+        "buttonText": "Ver proyecto",
+        "target": "_blank"
+      },
+      {
         "title": "Componentes para Inspiria Dental",
         "description": "Selección de componentes que desarrollé durante mi etapa en Alebat Education para la web de Inspiria Dental.",
+        "technologies": "Vue, Nuxt, TypeScript, Tailwind CSS",
         "image": "/images/projects/alebat-education/main-card.png",
         "liveUrl": "/projects/alebat-education",
         "buttonText": "Ver proyecto",
@@ -49,7 +60,6 @@
     { "name": "GitHub", "image": "/images/technologies/github-logo.svg", "alt": "Logo GitHub" }
   ]
 },
-
 
   "experience": {
     "title": "Experiencia",
@@ -128,13 +138,14 @@
       "name": "Nombre",
       "email": "Correo Electrónico", 
       "message": "Mensaje",
-      "button": "Enviar Mensaje"
+      "button": "Enviar Mensaje",
+      "sending": "Enviando...",
+      "validation": {
+        "nameTooShort": "El nombre debe tener al menos 2 caracteres.",
+        "emailInvalid": "Introduce un email válido.",
+        "messageTooShort": "El mensaje debe tener al menos 10 caracteres.",
+        "correctErrors": "Por favor, corrige los errores anteriores."
+      }
     }
-  },
-
-  "footer": {
-    "backToTop": "Volver arriba",
-    "copyright": "© 2026 Nazariy Voronchiy. Todos los derechos reservados."
-    
   }
 }

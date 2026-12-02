@@ -1,0 +1,75 @@
+{
+  "seoTitle": "Componentes para Inspiria Dental | Alebat Education",
+  "backToProjects": "Volver a proyectos",
+  "eyebrow": "Alebat Education · Cliente: Inspiria Dental",
+  "title": "Componentes desarrollados para Inspiria Dental",
+  "intro": "Durante mi etapa en Alebat Education desarrollé estos componentes para Inspiria Dental. Aquí muestro las piezas en las que trabajé; el resto de cada web fue desarrollado por el equipo.",
+  "inspiriaSectionTitle": "Páginas de Inspiria Dental",
+  "inspiriaPages": [
+    { "name": "Inicio", "url": "https://inspiriadental.com/" },
+    { "name": "Channels", "url": "https://inspiriadental.com/channels" },
+    { "name": "Contenidos", "url": "https://inspiriadental.com/contenidos" },
+    { "name": "Protagonistas", "url": "https://inspiriadental.com/protagonistas" }
+  ],
+  "componentsSectionTitle": "Componentes",
+  "components": [
+    {
+      "title": "MainCard",
+      "image": "/images/projects/alebat-education/main-card.png",
+      "imageAlt": "Captura de la tarjeta principal de contenidos de Inspiria Dental",
+      "description": "Tarjeta de contenido con imagen de fondo, título, numeración y botón de información. Puede desplegar una ficha lateral con categorías, metadatos y logotipo.",
+      "href": "https://inspiriadental.com/contenidos",
+      "buttonText": "Ver en Contenidos"
+    },
+    {
+      "title": "ProtagonistCard",
+      "image": "/images/projects/alebat-education/protagonist-card.png",
+      "imageAlt": "Captura de una tarjeta individual de protagonista",
+      "description": "Tarjeta individual de perfil con imagen, nombre superpuesto y una etiqueta opcional para destacar novedades.",
+      "href": "https://inspiriadental.com/protagonistas",
+      "buttonText": "Ver Protagonistas"
+    },
+    {
+      "title": "ProtagonistGrid",
+      "image": "/images/projects/alebat-education/protagonist-grid.png",
+      "imageAlt": "Captura de la cuadrícula de protagonistas",
+      "description": "Cuadrícula responsive que organiza las tarjetas de protagonistas y ajusta el número de columnas al tamaño de pantalla.",
+      "href": "https://inspiriadental.com/protagonistas",
+      "buttonText": "Ver Protagonistas"
+    },
+    {
+      "title": "ProtagonistSlider",
+      "image": "/images/projects/alebat-education/protagonist-slider.png",
+      "imageAlt": "Captura del carrusel de protagonistas",
+      "description": "Carrusel de gran formato con imagen, etiqueta, título, descripción, indicadores de navegación y enlace para cada elemento.",
+      "href": "https://inspiriadental.com/protagonistas",
+      "buttonText": "Ver Protagonistas"
+    },
+    {
+      "title": "ProtagonistInfo",
+      "image": "/images/projects/alebat-education/protagonist-info.png",
+      "imageAlt": "Captura de la ficha informativa de un protagonista",
+      "description": "Ficha de perfil con biografía e imagen, además de un control para desplegar información ampliada. Este componente ya no aparece en la versión pública actual; el enlace lleva a la sección relacionada.",
+      "href": "https://inspiriadental.com/protagonistas",
+      "buttonText": "Ver sección relacionada"
+    },
+    {
+      "title": "Separator",
+      "image": "/images/projects/alebat-education/separator.png",
+      "imageAlt": "Captura del separador horizontal reutilizable",
+      "description": "Separador horizontal con degradado de color, reutilizado para dividir secciones en distintas páginas de Inspiria Dental.",
+      "href": "https://inspiriadental.com/",
+      "buttonText": "Ver Inspiria Dental"
+    }
+  ],
+  "alebatSectionTitle": "Otras webs de Alebat Education",
+  "alebatSectionIntro": "Los componentes también se utilizaron en plataformas de otros ámbitos:",
+  "alebatSites": [
+    { "name": "Traumatología", "url": "https://traumatologia.alebateducation.com/" },
+    { "name": "Oncología", "url": "https://oncologia.alebateducation.com/" },
+    { "name": "Cirugía", "url": "https://cirugia.alebateducation.com/" },
+    { "name": "Edificio Hospital", "url": "https://edificiohospital.alebateducation.com/" },
+    { "name": "Emergencias", "url": "https://emergencias.alebateducation.com/" },
+    { "name": "Salud mental", "url": "https://salud-mental.alebateducation.com/" }
+  ]
+}

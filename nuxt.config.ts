@@ -2,7 +2,7 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
-  modules: ["@nuxt/fonts", "@nuxt/icon"],
+  modules: ["@nuxt/eslint", "@nuxt/fonts", "@nuxt/icon"],
   css: ["@/assets/scss/main.scss"],
   typescript: {
     strict: true,
@@ -19,8 +19,8 @@ export default defineNuxtConfig({
       preprocessorOptions: {
         scss: {
           additionalData: `
-            @import "@/assets/scss/variables";
-            @import "@/assets/scss/mixins";
+            @use "@/assets/scss/variables" as *;
+            @use "@/assets/scss/mixins" as *;
           `,
         },
       },

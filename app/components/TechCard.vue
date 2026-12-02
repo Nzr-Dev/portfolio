@@ -1,5 +1,5 @@
 <template>
-  <div class="tech-card" role="listitem" :aria-label="`Technology: ${name}`">
+  <div class="tech-card" role="listitem" :aria-label="`${texts.common.technologies.ariaLabelPrefix}: ${name}`">
     <div class="tech-card__image-container">
       <img
         :src="image"
@@ -7,7 +7,6 @@
         class="tech-card__image"
         loading="lazy"
         @error="handleImageError"
-        @load="handleImageLoad"
       />
     </div>
     <p class="tech-card__name">{{ name }}</p>
@@ -15,6 +14,8 @@
 </template>
 
 <script setup lang="ts">
+import { useTexts } from "@/composables/useTexts";
+
 interface Props {
   name: string;
   image: string;
@@ -22,6 +23,7 @@ interface Props {
 }
 
 defineProps<Props>();
+const texts = useTexts();
 
 const handleImageError = (event: Event) => {
   const target = event.target as HTMLImageElement;
@@ -29,9 +31,6 @@ const handleImageError = (event: Event) => {
   target.style.display = "none";
 };
 
-const handleImageLoad = (event: Event) => {
-  console.log("Technology image loaded successfully");
-};
 </script>
 
 <style scoped lang="scss">

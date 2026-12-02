@@ -1,19 +1,9 @@
-import texts from '@/content/texts.json'
+import homeText from '@/content/home.json'
+import commonText from '@/content/common.json'
 
 export function useTexts() {
   return {
-    hero: texts.hero,
-    projects: texts.projects,
-    technologies: texts.technologies,
-    experience: texts.experience,
-    contact: texts.contact,
-    footer: texts.footer,
-    nav: {
-      home: "Home",
-      projects: "Projects", 
-      technologies: "Technologies",
-      experience: "Experience",
-      contact: "Contact"
-    }
+    ...homeText,
+    common: commonText
   }
 }

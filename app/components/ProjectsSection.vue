@@ -10,7 +10,7 @@
         {{ texts.projects.title }}
       </h2>
       
-      <div class="projects-grid" role="list" aria-label="Lista de proyectos">
+      <div class="projects-grid" role="list" :aria-label="texts.common.projects.listLabel">
         <ProjectCard
           v-for="(project, index) in texts.projects.items"
           :key="project.title + index"

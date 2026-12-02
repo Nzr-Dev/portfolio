@@ -1,0 +1,27 @@
+{
+  "navigation": {
+    "ariaLabel": "Menú de navegación",
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "technologies": "Tecnologías",
+    "experience": "Experiencia",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "linkedinLabel": "Visitar mi perfil de LinkedIn",
+    "githubLabel": "Visitar mi perfil de GitHub"
+  },
+  "projects": {
+    "listLabel": "Lista de proyectos",
+    "imageAltPrefix": "Captura de pantalla del proyecto",
+    "liveLinkLabel": "Ver proyecto en vivo",
+    "technologiesLabel": "Tecnologías"
+  },
+  "technologies": {
+    "ariaLabelPrefix": "Tecnología"
+  },
+  "footer": {
+    "backToTop": "Volver arriba",
+    "copyright": "© 2026 Nazariy Voronchiy. Todos los derechos reservados."
+  }
+}

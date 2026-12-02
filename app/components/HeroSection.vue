@@ -16,7 +16,7 @@
             <a
               href="https://www.linkedin.com/in/nazariy-voronchiy-71626139b"
               class="btn btn--primary"
-              aria-label="Visitar mi perfil de LinkedIn"
+              :aria-label="texts.common.hero.linkedinLabel"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -31,7 +31,7 @@
             <a
               href="https://github.com/Nzr-Dev"
               class="btn btn--primary"
-              aria-label="Visitar mi perfil de GitHub"
+              :aria-label="texts.common.hero.githubLabel"
               target="_blank"
               rel="noopener noreferrer"
             >

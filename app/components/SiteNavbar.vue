@@ -1,5 +1,5 @@
 <template>
-  <nav class="navbar" role="navigation" aria-label="Menú de navegación">
+  <nav class="navbar" role="navigation" :aria-label="texts.common.navigation.ariaLabel">
     <div class="nav-links">
       <a
         v-for="link in navigationLinks"
@@ -19,15 +19,17 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 import { useRoute } from "vue-router";
+import { useTexts } from "@/composables/useTexts";
 
 const route = useRoute();
+const texts = useTexts()
 
 const navigationLinks = [
-  { id: "home", href: "#home", text: "Inicio" },
-  { id: "projects", href: "#projects", text: "Proyectos" },
-  { id: "technologies", href: "#technologies", text: "Tecnologías" },
-  { id: "experience", href: "#experience", text: "Experiencia" },
-  { id: "contact", href: "#contact", text: "Contacto" },
+  { id: "home", href: "#home", text: texts.common.navigation.home },
+  { id: "projects", href: "#projects", text: texts.common.navigation.projects },
+  { id: "technologies", href: "#technologies", text: texts.common.navigation.technologies },
+  { id: "experience", href: "#experience", text: texts.common.navigation.experience },
+  { id: "contact", href: "#contact", text: texts.common.navigation.contact },
 ];
 
 const activeSection = ref("home");

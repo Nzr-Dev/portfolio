@@ -1,6 +1,4 @@
-@import "variables";
-@import "reset";
-@import "mixins";
+@use "reset";
 
 .btn {
   @include button-base;

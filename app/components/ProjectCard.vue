@@ -2,13 +2,13 @@
   <article 
     class="project-card"
     role="article"
-    :aria-labelledby="`titulo-proyecto-${index}`"
+    :aria-labelledby="`project-title-${index}`"
   >
     <div 
       class="project-card__image"
       :style="{ backgroundImage: `url(${image})` }"
       role="img"
-      :aria-label="`Captura de pantalla del proyecto ${title}`"
+      :aria-label="`${texts.common.projects.imageAltPrefix} ${title}`"
     ></div>
     
     <div class="project-card__content">
@@ -22,7 +22,7 @@
             class="btn btn--primary"
             :target="target"
             :rel="target === '_blank' ? 'noopener noreferrer' : undefined"
-            :aria-label="`Ver proyecto en vivo: ${title}`"
+            :aria-label="`${texts.common.projects.liveLinkLabel}: ${title}`"
           >
             {{ buttonText }}
           </a>
@@ -30,30 +30,37 @@
       </div>
       
       <p class="project-card__description">{{ description }}</p>
+      <p v-if="technologies" class="project-card__technologies">
+        <strong class="project-card__technologies-label">{{ texts.common.projects.technologiesLabel }}:</strong>
+        {{ technologies }}
+      </p>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
+import { useTexts } from "@/composables/useTexts";
+
 interface Props {
   title: string;
   description: string;
   image: string;
+  technologies?: string;
   liveUrl: string;
   buttonText: string;
   index: number;
-  target?: '_blank' | '_self';
+  target?: string;
 }
 
 withDefaults(defineProps<Props>(), {
+  technologies: '',
   target: '_blank',
 })
+
+const texts = useTexts()
 </script>
 
 <style scoped lang="scss">
-@import "@/assets/scss/variables";
-@import "@/assets/scss/mixins";
-
 .project-card {
   background: var(--card-color);
   border-radius: var(--border-radius);
@@ -96,6 +103,18 @@ withDefaults(defineProps<Props>(), {
     color: var(--muted-color);
     line-height: 1.6;
     margin: 0;
+  }
+
+  &__technologies {
+    margin: 0.75rem 0 0;
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  &__technologies-label {
+    color: var(--text-color);
+    font-weight: 700;
   }
 
   &__actions {

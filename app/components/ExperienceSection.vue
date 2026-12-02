@@ -3,7 +3,7 @@
     id="experience" 
     class="section" 
     role="region"
-    aria-labelledby="encabezado-experiencia"
+    aria-labelledby="experience-heading"
   >
     <div class="section__container">
       <h2 id="experience-heading" class="section__title experience-title">

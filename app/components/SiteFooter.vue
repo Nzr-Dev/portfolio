@@ -7,21 +7,21 @@
     ></div>
     <div class="footer__container">
       <p class="footer__copyright">
-        {{ texts.footer.copyright }}
+        {{ texts.common.footer.copyright }}
       </p>
       <a 
         href="/#home" 
         class="btn btn--primary footer__button"
-        :aria-label="texts.footer.backToTop"
+        :aria-label="texts.common.footer.backToTop"
       >
-        <span class="footer__button-text">Volver arriba</span>
+        <span class="footer__button-text">{{ texts.common.footer.backToTop }}</span>
       </a>
     </div>
   </footer>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from "vue"
 import { useTexts } from '@/composables/useTexts'
 
 const texts = useTexts()
@@ -43,9 +43,6 @@ onUnmounted(() => footerObserver?.disconnect())
 </script>
 
 <style scoped lang="scss">
-@import "@/assets/scss/variables";
-@import "@/assets/scss/mixins";
-
 .footer {
   @include card-style;
   position: relative;

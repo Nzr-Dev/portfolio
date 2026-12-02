@@ -111,7 +111,7 @@
             class="btn btn--primary btn--full"
             :disabled="isSubmitting"
           >
-            {{ isSubmitting ? 'Enviando...' : texts.contact.form.button }}
+            {{ isSubmitting ? texts.contact.form.sending : texts.contact.form.button }}
           </button>
           
           <div 
@@ -150,20 +150,20 @@ const errors = reactive({
 const isSubmitting = ref(false)
 const submitMessage = ref('')
 const submitError = ref(false)
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const validateField = (field: keyof typeof errors) => {
   const value = form[field].trim()
   
   switch (field) {
     case 'name':
-      errors.name = value.length < 2 ? 'El nombre debe tener al menos 2 caracteres.' : ''
+      errors.name = value.length < 2 ? texts.contact.form.validation.nameTooShort : ''
       break
     case 'email':
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-      errors.email = !emailRegex.test(value) ? 'Introduce un email válido.' : ''
+      errors.email = !emailRegex.test(value) ? texts.contact.form.validation.emailInvalid : ''
       break
     case 'message':
-      errors.message = value.length < 10 ? 'El mensaje debe tener al menos 10 caracteres.' : ''
+      errors.message = value.length < 10 ? texts.contact.form.validation.messageTooShort : ''
       break
   }
 }
@@ -180,21 +180,18 @@ const handleSubmit = (event: SubmitEvent) => {
   if (!validateForm()) {
     event.preventDefault()
     isSubmitting.value = false
-    submitMessage.value = 'Por favor, corrige los errores anteriores.'
+    submitMessage.value = texts.contact.form.validation.correctErrors
     submitError.value = true
     return
   }
 
   isSubmitting.value = true
-  submitMessage.value = 'Enviando...'
+  submitMessage.value = texts.contact.form.sending
   submitError.value = false
 }
 </script>
 
 <style scoped lang="scss">
-@import "@/assets/scss/variables";
-@import "@/assets/scss/mixins";
-
 .contact-title {
   font-weight: 800;
 }

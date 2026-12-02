@@ -33,8 +33,6 @@ defineProps<Props>()
 </script>
 
 <style scoped lang="scss">
-@import "@/assets/scss/variables";
-
 .component-card {
     display: flex;
     min-width: 0;
